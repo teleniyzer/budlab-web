@@ -3,22 +3,219 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Budlab — weby pro České Budějovice</title>
-  <meta name="description" content="Budlab: tvorba webových stránek a aplikací pro firmy v Českých Budějovicích.">
+  <title>Budlab — weby pro firmy v Českých Budějovicích</title>
+  <meta name="description" content="Budlab: rychlé weby a webové aplikace pro kavárny, salony, servisy a další firmy v Českých Budějovicích. Pevná cena předem, návrh zdarma.">
+  <meta name="theme-color" content="#16765A">
+  <meta property="og:title" content="Budlab — weby, které přivedou zákazníky">
+  <meta property="og:description" content="Rychlé weby pro firmy v Českých Budějovicích. Pevná cena, návrh zdarma.">
+  <meta property="og:image" content="assets/brand/logo-mark-512.png">
   <link rel="icon" href="assets/brand/logo-mark-32.png">
   <link rel="apple-touch-icon" href="assets/brand/logo-mark-180.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600&family=Unbounded:wght@600&display=swap">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500&family=Manrope:wght@400;500;600;700&family=Unbounded:wght@600;700&display=swap">
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-  <main class="soon">
-    <img src="assets/brand/logo-mark.svg" alt="Budlab" width="96" height="96">
-    <h1>Budlab</h1>
-    <p>Weby a webové aplikace pro firmy v Českých Budějovicích.<br>Nový web se připravuje.</p>
-    <!-- TODO: nahradit e-mail, až bude info@budlab.cz -->
-    <a class="btn" href="mailto:budlab.studio@gmail.com">Napište nám</a>
+  <div class="progress" aria-hidden="true"></div>
+
+  <header class="nav" id="top">
+    <div class="wrap nav__in">
+      <a class="logo" href="#top" aria-label="Budlab — domů">
+        <img src="assets/brand/logo-mark.svg" alt="" width="40" height="40">
+        <span>Budlab</span>
+      </a>
+      <nav class="nav__links" aria-label="Hlavní menu">
+        <a href="#sluzby">Služby</a>
+        <a href="#postup">Postup</a>
+        <a href="#projekty">Projekty</a>
+        <a href="#kontakt">Kontakt</a>
+      </nav>
+      <a class="btn btn--small nav__cta" href="#kontakt">Napište mi</a>
+      <button class="burger" aria-label="Otevřít menu" aria-expanded="false" aria-controls="menu"><span></span><span></span></button>
+    </div>
+    <nav class="menu" id="menu" aria-label="Mobilní menu">
+      <a href="#sluzby">Služby</a>
+      <a href="#postup">Postup</a>
+      <a href="#projekty">Projekty</a>
+      <a href="#kontakt">Kontakt</a>
+    </nav>
+  </header>
+
+  <main>
+    <!-- HERO -->
+    <section class="hero">
+      <div class="hero__bg" aria-hidden="true">
+        <span class="blob blob--a"></span>
+        <span class="blob blob--b"></span>
+        <span class="grid-dots"></span>
+      </div>
+      <div class="wrap hero__in">
+        <div class="hero__text">
+          <p class="eyebrow load" style="--d:0"><i class="ico ico--location"></i>České Budějovice</p>
+          <h1 class="hero__title">
+            <span class="line"><span class="load" style="--d:1">Weby pro</span></span>
+            <span class="line"><span class="load" style="--d:2">firmy, které</span></span>
+            <span class="line"><span class="load accent" style="--d:3">přivedou<svg class="squiggle" viewBox="0 0 300 20" preserveAspectRatio="none" aria-hidden="true"><path d="M4 14 C 60 4, 120 4, 170 10 S 260 18, 296 6"/></svg></span></span>
+            <span class="line"><span class="load" style="--d:4">zákazníky.</span></span>
+          </h1>
+          <p class="lead load" style="--d:5">Navrhnu a postavím rychlý web pro vaši kavárnu, salon nebo servis. Funguje na mobilu, najde vás Google a hotový je za pár týdnů.</p>
+          <div class="hero__cta load" style="--d:6">
+            <a class="btn magnet" href="#kontakt">Chci návrh zdarma <span class="arrow">→</span></a>
+            <a class="btn btn--ghost" href="#projekty">Ukázky prací</a>
+          </div>
+        </div>
+
+        <div class="hero__card-wrap load" style="--d:4">
+          <div class="offer tilt" aria-label="Ukázková nabídka">
+            <div class="offer__head mono"><span>Nabídka č. 001</span><span>7–10 dní</span></div>
+            <ul class="offer__list">
+              <li style="--n:0">Web-vizitka, 1 stránka <b>✓</b></li>
+              <li style="--n:1">Mobilní verze <b>✓</b></li>
+              <li style="--n:2">Mapa, otevírací doba, kontakt <b>✓</b></li>
+              <li style="--n:3">Google profil firmy <b>✓</b></li>
+            </ul>
+            <div class="offer__price"><span>od</span><strong><span class="count" data-to="3500">3 500</span> Kč</strong></div>
+            <div class="offer__pay mono">
+              <span>30 % start</span><span class="on">40 % návrh</span><span>30 % spuštění</span>
+            </div>
+            <span class="sticker" aria-hidden="true">návrh<br>zdarma</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TICKER -->
+    <div class="ticker" aria-hidden="true">
+      <div class="ticker__track">
+        <span>Kavárny</span><i>●</i><span>Kadeřnictví</span><i>●</i><span>Autoservisy</span><i>●</i><span>Restaurace</span><i>●</i><span>Řemeslníci</span><i>●</i><span>Penziony</span><i>●</i><span>Fitness</span><i>●</i><span>Obchody</span><i>●</i>
+        <span>Kavárny</span><i>●</i><span>Kadeřnictví</span><i>●</i><span>Autoservisy</span><i>●</i><span>Restaurace</span><i>●</i><span>Řemeslníci</span><i>●</i><span>Penziony</span><i>●</i><span>Fitness</span><i>●</i><span>Obchody</span><i>●</i>
+      </div>
+    </div>
+
+    <!-- SLUŽBY -->
+    <section class="section" id="sluzby">
+      <div class="wrap">
+        <div class="section__head">
+          <h2 class="reveal">Služby a ceny</h2>
+          <p class="reveal" style="--d:1">Pevná cena předem. Platíte po částech, až uvidíte výsledek.</p>
+        </div>
+        <div class="cards">
+          <article class="card reveal" style="--d:0">
+            <span class="card__icon"><i class="ico ico--landing"></i></span>
+            <h3>Web-vizitka</h3>
+            <p>Jedna stránka se vším podstatným o vaší firmě: služby, ceny, mapa, kontakt.</p>
+            <p class="price">3 500–9 000 Kč</p>
+            <p class="mono muted">7–10 dní</p>
+          </article>
+          <article class="card card--dark reveal" style="--d:1">
+            <span class="badge mono">Nejčastější</span>
+            <span class="card__icon"><i class="ico ico--multipage"></i></span>
+            <h3>Firemní web</h3>
+            <p>Více stránek: služby, ceník, galerie, rezervace a blog.</p>
+            <p class="price">9 000–23 000 Kč</p>
+            <p class="mono muted">2–3 týdny</p>
+          </article>
+          <article class="card reveal" style="--d:2">
+            <span class="card__icon"><i class="ico ico--webapp"></i></span>
+            <h3>Webová aplikace</h3>
+            <p>Objednávky, rezervační systém nebo klientská zóna na míru.</p>
+            <p class="price">od 23 000 Kč</p>
+            <p class="mono muted">1–2 měsíce</p>
+          </article>
+        </div>
+
+        <ul class="perks">
+          <li class="reveal" style="--d:0"><i class="ico ico--design"></i><div><b>Vlastní design</b><span>Žádné šablony, web ladí s vaší značkou.</span></div></li>
+          <li class="reveal" style="--d:1"><i class="ico ico--mobile"></i><div><b>Mobil na prvním místě</b><span>Většina zákazníků vás hledá v telefonu.</span></div></li>
+          <li class="reveal" style="--d:2"><i class="ico ico--seo"></i><div><b>Najde vás Google</b><span>Základní SEO a Google profil firmy v ceně.</span></div></li>
+          <li class="reveal" style="--d:3"><i class="ico ico--speed"></i><div><b>Rychlé načítání</b><span>Lehký kód bez zbytečností, i na slabém signálu.</span></div></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- POSTUP -->
+    <section class="section section--moss" id="postup">
+      <div class="wrap">
+        <div class="section__head">
+          <h2 class="reveal">Jak to probíhá</h2>
+          <p class="reveal" style="--d:1">Čtyři kroky, žádná překvapení. Platíte, až vidíte, za co.</p>
+        </div>
+        <ol class="steps">
+          <span class="steps__line" aria-hidden="true"><span></span></span>
+          <li class="step reveal" style="--d:0">
+            <span class="step__num mono">01</span>
+            <i class="ico ico--consult"></i>
+            <h3>Konzultace</h3>
+            <p>Krátký hovor nebo káva. Zjistím, co potřebujete a pro koho web je.</p>
+          </li>
+          <li class="step reveal" style="--d:1">
+            <span class="step__num mono">02</span>
+            <i class="ico ico--design"></i>
+            <h3>Návrh zdarma</h3>
+            <p>Ukážu vám náhled designu. Líbí se? Pak začneme, záloha 30 %.</p>
+          </li>
+          <li class="step reveal" style="--d:2">
+            <span class="step__num mono">03</span>
+            <i class="ico ico--multipage"></i>
+            <h3>Stavba webu</h3>
+            <p>Naprogramuji web, doladíme texty a fotky. Po schválení 40 %.</p>
+          </li>
+          <li class="step reveal" style="--d:3">
+            <span class="step__num mono">04</span>
+            <i class="ico ico--launch"></i>
+            <h3>Spuštění</h3>
+            <p>Web jde online, nastavím doménu a Google. Zbylých 30 %.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- PROJEKTY -->
+    <section class="section" id="projekty">
+      <div class="wrap">
+        <div class="section__head">
+          <h2 class="reveal">Projekty</h2>
+          <p class="reveal" style="--d:1">Budlab je mladé studio. Prvním klientům dělám web za zvýhodněnou cenu.</p>
+        </div>
+        <div class="projects" id="projects-list"></div>
+      </div>
+    </section>
+
+    <!-- KONTAKT -->
+    <section class="section" id="kontakt">
+      <div class="wrap">
+        <div class="contact reveal">
+          <div class="contact__bg" aria-hidden="true"><span class="blob blob--c"></span></div>
+          <div class="contact__text">
+            <h2>Pojďme to zkusit.</h2>
+            <p>Napište mi pár slov o vaší firmě. Do 24 hodin se ozvu a do týdne pošlu návrh zdarma, nezávazně.</p>
+            <ul class="contact__links">
+              <li><a href="mailto:budlab.studio@gmail.com">budlab.studio@gmail.com</a></li>
+              <li><a href="tel:+420722782993">+420 722 782 993</a></li>
+              <li>Kyryl · České Budějovice</li>
+            </ul>
+          </div>
+          <form class="form" id="contact-form">
+            <label>Jméno nebo firma<input name="name" required autocomplete="organization"></label>
+            <label>E-mail nebo telefon<input name="reach" required autocomplete="email"></label>
+            <label>Co potřebujete?<textarea name="msg" rows="4" placeholder="Např. web pro kavárnu s menu a mapou"></textarea></label>
+            <button class="btn btn--sun magnet" type="submit">Odeslat <span class="arrow">→</span></button>
+            <p class="form__note">Otevře se váš e-mail s předvyplněnou zprávou.</p>
+          </form>
+        </div>
+      </div>
+    </section>
   </main>
-  <script src="js/main.js"></script>
+
+  <footer class="footer">
+    <div class="wrap footer__in">
+      <a class="logo" href="#top"><img src="assets/brand/logo-mark.svg" alt="" width="32" height="32"><span>Budlab</span></a>
+      <p>© <span id="year">2026</span> Budlab · Weby z Českých Budějovic</p>
+      <a href="#top" class="mono">Nahoru ↑</a>
+    </div>
+  </footer>
+
+  <script src="js/main.js" defer></script>
 </body>
 </html>
