@@ -1,0 +1,19 @@
+{
+  "projects": [
+    {
+      "id": "example-kavarna",
+      "draft": true,
+      "client": "Kavárna (příklad)",
+      "type": "landing",
+      "title": { "cs": "Web pro kavárnu", "en": "Café website" },
+      "summary": { "cs": "Jednostránkový web s menu a rezervací.", "en": "One-page site with menu and booking." },
+      "services": ["design", "landing", "mobile", "seo"],
+      "stack": ["HTML", "CSS"],
+      "image": "assets/images/example-kavarna.png",
+      "url": "",
+      "year": 2027,
+      "priceCZK": null,
+      "testimonial": null
+    }
+  ]
+}
