@@ -1,14 +1,59 @@
 {
   "projects": [
     {
+      "id": "bystrokocko",
+      "draft": false,
+      "concept": true,
+      "client": "Bystrokočko",
+      "type": "landing",
+      "title": {
+        "cs": "Web pro kočičí kavárnu",
+        "en": "Cat café website"
+      },
+      "summary": {
+        "cs": "Koncept webu pro první jihočeskou kočičí kavárnu: menu se záložkami, karty koček, živá otevírací doba a mapa.",
+        "en": "Concept site for South Bohemia's first cat café: tabbed menu, cat cards, live opening hours and map."
+      },
+      "services": [
+        "design",
+        "landing",
+        "mobile",
+        "seo"
+      ],
+      "stack": [
+        "HTML",
+        "CSS",
+        "JavaScript"
+      ],
+      "image": "assets/images/bystrokocko.jpg",
+      "url": "demos/bystrokocko/",
+      "year": 2026,
+      "priceCZK": null,
+      "testimonial": null
+    },
+    {
       "id": "example-kavarna",
       "draft": true,
       "client": "Kavárna (příklad)",
       "type": "landing",
-      "title": { "cs": "Web pro kavárnu", "en": "Café website" },
-      "summary": { "cs": "Jednostránkový web s menu a rezervací.", "en": "One-page site with menu and booking." },
-      "services": ["design", "landing", "mobile", "seo"],
-      "stack": ["HTML", "CSS"],
+      "title": {
+        "cs": "Web pro kavárnu",
+        "en": "Café website"
+      },
+      "summary": {
+        "cs": "Jednostránkový web s menu a rezervací.",
+        "en": "One-page site with menu and booking."
+      },
+      "services": [
+        "design",
+        "landing",
+        "mobile",
+        "seo"
+      ],
+      "stack": [
+        "HTML",
+        "CSS"
+      ],
       "image": "assets/images/example-kavarna.png",
       "url": "",
       "year": 2027,
