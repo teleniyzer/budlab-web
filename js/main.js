@@ -1,1 +1,150 @@
-// Budlab — скрипты сайта появятся здесь
+// Budlab — interactions (no dependencies)
+(() => {
+  const root = document.documentElement;
+  root.classList.add('js');
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const fine = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+  const $ = (s, el = document) => el.querySelector(s);
+  const $$ = (s, el = document) => [...el.querySelectorAll(s)];
+
+  // year
+  const y = $('#year'); if (y) y.textContent = new Date().getFullYear();
+
+  // nav: shadow on scroll, progress bar, steps line, active link
+  const nav = $('.nav');
+  const progress = $('.progress');
+  const steps = $('.steps');
+  const stepsLine = $('.steps__line span');
+  const links = $$('.nav__links a');
+  const sections = links.map(a => $(a.getAttribute('href'))).filter(Boolean);
+  let ticking = false;
+  const onScroll = () => {
+    ticking = false;
+    const sy = window.scrollY;
+    const max = document.body.scrollHeight - innerHeight;
+    nav.classList.toggle('scrolled', sy > 10);
+    progress.style.setProperty('--p', max > 0 ? (sy / max).toFixed(4) : 0);
+    if (steps && stepsLine) {
+      const r = steps.getBoundingClientRect();
+      const t = Math.min(1, Math.max(0, (innerHeight * 0.75 - r.top) / (r.height + innerHeight * 0.2)));
+      stepsLine.style.setProperty('--s', t.toFixed(3));
+      $$('.step', steps).forEach((s, i, all) => s.classList.toggle('lit', t >= i / all.length + 0.05 || (innerWidth < 960 && s.getBoundingClientRect().top < innerHeight * 0.7)));
+    }
+    let current = null;
+    sections.forEach((s, i) => { if (s.getBoundingClientRect().top < innerHeight * 0.4) current = links[i]; });
+    links.forEach(a => a.classList.toggle('active', a === current));
+  };
+  addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(onScroll); } }, { passive: true });
+  addEventListener('resize', onScroll);
+  onScroll();
+
+  // mobile menu
+  const burger = $('.burger');
+  const setMenu = open => { nav.classList.toggle('open', open); burger.setAttribute('aria-expanded', open); };
+  burger.addEventListener('click', () => setMenu(!nav.classList.contains('open')));
+  $$('.menu a').forEach(a => a.addEventListener('click', () => setMenu(false)));
+  addEventListener('keydown', e => { if (e.key === 'Escape') setMenu(false); });
+
+  // scroll reveal
+  const io = 'IntersectionObserver' in window && !reduce
+    ? new IntersectionObserver(entries => entries.forEach(e => {
+        if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+      }), { threshold: 0.15, rootMargin: '0px 0px -40px 0px' })
+    : null;
+  const watch = el => io ? io.observe(el) : el.classList.add('in');
+  $$('.reveal').forEach(watch);
+
+  // price count-up in hero card
+  const count = $('.count');
+  if (count && !reduce) {
+    const to = +count.dataset.to, fmt = n => n.toLocaleString('cs-CZ');
+    const start = performance.now() + 1500, dur = 1200;
+    count.textContent = '0';
+    const tick = now => {
+      const p = Math.min(1, Math.max(0, (now - start) / dur));
+      const e = 1 - Math.pow(1 - p, 3);
+      count.textContent = fmt(Math.round(to * e / 100) * 100);
+      if (p < 1) requestAnimationFrame(tick);
+    };
+    requestAnimationFrame(tick);
+  }
+
+  if (fine && !reduce) {
+    // 3D tilt on the offer card
+    const card = $('.tilt');
+    const wrap = $('.hero__card-wrap');
+    if (card && wrap) {
+      wrap.addEventListener('pointermove', e => {
+        const r = wrap.getBoundingClientRect();
+        const x = (e.clientX - r.left) / r.width - 0.5, y = (e.clientY - r.top) / r.height - 0.5;
+        card.style.setProperty('--ry', (x * 14).toFixed(2) + 'deg');
+        card.style.setProperty('--rx', (-y * 14).toFixed(2) + 'deg');
+      });
+      wrap.addEventListener('pointerleave', () => { card.style.setProperty('--rx', '0deg'); card.style.setProperty('--ry', '0deg'); });
+    }
+    // spotlight that follows the cursor on service cards
+    $$('.card').forEach(c => c.addEventListener('pointermove', e => {
+      const r = c.getBoundingClientRect();
+      c.style.setProperty('--x', (e.clientX - r.left) + 'px');
+      c.style.setProperty('--y', (e.clientY - r.top) + 'px');
+    }));
+    // magnetic buttons
+    $$('.magnet').forEach(b => {
+      b.addEventListener('pointermove', e => {
+        const r = b.getBoundingClientRect();
+        b.style.setProperty('--mx', ((e.clientX - r.left - r.width / 2) * 0.2).toFixed(1) + 'px');
+        b.style.setProperty('--my', ((e.clientY - r.top - r.height / 2) * 0.3).toFixed(1) + 'px');
+      });
+      b.addEventListener('pointerleave', () => { b.style.setProperty('--mx', '0px'); b.style.setProperty('--my', '0px'); });
+    });
+  }
+
+  // portfolio from data/projects.json
+  const list = $('#projects-list');
+  const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const typeLabel = { landing: 'Web-vizitka', multipage: 'Firemní web', webapp: 'Webová aplikace' };
+  const mock = '<div class="mock"><div class="mock__bar"><i></i><i></i><i></i></div><div class="mock__hero"></div><div class="mock__row"><i></i><i></i><i></i></div></div>';
+  const emptyCard = (title, text, d) => `
+    <a class="project project--empty reveal" style="--d:${d}" href="#kontakt">
+      <span class="plus">+</span><h3>${title}</h3><p>${text}</p>
+    </a>`;
+  const render = projects => {
+    const real = projects.filter(p => !p.draft);
+    let html = real.map((p, i) => {
+      const img = p.image ? `<img src="${esc(p.image)}" alt="${esc(p.title?.cs)}" loading="lazy" data-fallback>` : mock;
+      const tag = p.url ? 'a' : 'div';
+      const href = p.url ? ` href="${esc(p.url)}" target="_blank" rel="noopener"` : '';
+      return `<${tag} class="project reveal" style="--d:${i % 3}"${href}>
+        <div class="project__img">${img}</div>
+        <div class="project__body">
+          <span class="mono">${p.concept ? 'Koncept · ' : ''}${esc(typeLabel[p.type] || p.type)} · ${esc(p.year)}</span>
+          <h3>${esc(p.client)}</h3>
+          <p>${esc(p.summary?.cs)}</p>
+        </div></${tag}>`;
+    }).join('');
+    const fillers = [
+      ['Váš web může být tady', 'Hledám první klienty. Návrh je zdarma a cena zvýhodněná.'],
+      ['Kavárna, salon, servis?', 'Ukážu vám, jak by mohl vypadat váš nový web.'],
+      ['Máte nápad na aplikaci?', 'Rezervace, objednávky, klientská zóna. Pojďme to probrat.']
+    ];
+    const n = real.length ? (3 - real.length % 3) % 3 : 3;
+    html += fillers.slice(0, n).map((f, i) => emptyCard(f[0], f[1], (real.length + i) % 3)).join('');
+    list.innerHTML = html;
+    $$('img[data-fallback]', list).forEach(img => img.addEventListener('error', () => { img.parentElement.innerHTML = mock; }));
+    $$('.reveal', list).forEach(watch);
+  };
+  fetch('data/projects.json')
+    .then(r => r.ok ? r.json() : { projects: [] })
+    .then(d => render(d.projects || []))
+    .catch(() => render([]));
+
+  // contact form -> prefilled e-mail (no backend needed)
+  const form = $('#contact-form');
+  form?.addEventListener('submit', e => {
+    e.preventDefault();
+    const f = new FormData(form);
+    const subject = `Poptávka webu — ${f.get('name')}`;
+    const body = `Jméno / firma: ${f.get('name')}\nKontakt: ${f.get('reach')}\n\n${f.get('msg') || ''}`;
+    location.href = `mailto:budlab.studio@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+  });
+})();
