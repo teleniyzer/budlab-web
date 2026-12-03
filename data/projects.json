@@ -92,6 +92,52 @@
       "testimonial": null
     },
     {
+      "id": "pistovna",
+      "draft": false,
+      "concept": true,
+      "fictional": true,
+      "client": "Pístovna",
+      "type": "webapp",
+      "title": {
+        "cs": "Web autoservisu s online objednávkou",
+        "en": "Car service website with online booking"
+      },
+      "summary": {
+        "cs": "Fiktivní autoservis v Českých Budějovicích. Industriální design s výstražnými pruhy a fotkami z dílny.",
+        "en": "Fictional car service in České Budějovice. Industrial design with hazard stripes and workshop photos."
+      },
+      "tasks": {
+        "cs": [
+          "Online objednávka termínu",
+          "Kalkulačka ceny servisu",
+          "Hlídač STK",
+          "Otevírací doba živě"
+        ],
+        "en": [
+          "Online booking",
+          "Service price calculator",
+          "MOT reminder",
+          "Live opening hours"
+        ]
+      },
+      "services": [
+        "design",
+        "webapp",
+        "mobile",
+        "seo"
+      ],
+      "stack": [
+        "HTML",
+        "CSS",
+        "JavaScript"
+      ],
+      "image": "assets/images/pistovna.jpg",
+      "url": "demos/pistovna/",
+      "year": 2026,
+      "priceCZK": null,
+      "testimonial": null
+    },
+    {
       "id": "example-kavarna",
       "draft": true,
       "client": "Kavárna (příklad)",
