@@ -29,6 +29,66 @@
       "url": "demos/bystrokocko/",
       "year": 2026,
       "priceCZK": null,
+      "testimonial": null,
+      "tasks": {
+        "cs": [
+          "Menu se záložkami",
+          "Karty koček",
+          "Živá otevírací doba",
+          "Mapa a kontakt"
+        ],
+        "en": [
+          "Tabbed menu",
+          "Cat cards",
+          "Live opening hours",
+          "Map and contact"
+        ]
+      }
+    },
+    {
+      "id": "voltarna",
+      "draft": false,
+      "concept": true,
+      "fictional": true,
+      "client": "Voltárna",
+      "type": "webapp",
+      "title": {
+        "cs": "E-shop a web prodejny elektroniky",
+        "en": "Electronics store website and shop"
+      },
+      "summary": {
+        "cs": "Fiktivní prodejna elektroniky v Českých Budějovicích. Tmavý technický design, úplně jiný styl než kavárna.",
+        "en": "Fictional electronics store in České Budějovice. Dark technical design, a completely different style from the café."
+      },
+      "tasks": {
+        "cs": [
+          "Katalog s filtry a hledáním",
+          "Košík a rezervace",
+          "Stav opravy online",
+          "Kalkulačka výkupu"
+        ],
+        "en": [
+          "Filterable catalogue",
+          "Cart and reservation",
+          "Online repair status",
+          "Trade-in calculator"
+        ]
+      },
+      "services": [
+        "design",
+        "webapp",
+        "mobile",
+        "seo"
+      ],
+      "stack": [
+        "HTML",
+        "CSS",
+        "JavaScript"
+      ],
+      "image": "assets/images/voltarna.jpg",
+      "url": "demos/voltarna/",
+      "year": 2026,
+      "priceCZK": null,
       "testimonial": null
     },
     {

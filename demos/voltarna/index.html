@@ -1,0 +1,882 @@
+<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Koncept webu: Voltárna (fiktivní obchod, ukázka Budlab)</title>
+<meta name="description" content="Voltárna, fiktivní prodejna elektroniky v Českých Budějovicích. Koncept webu od studia Budlab: katalog s filtry, košík s rezervací, stav opravy a kalkulačka výkupu.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#0A0C0F">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230A0C0F'/%3E%3Cpath d='M18 3 7 18h8l-2 11 11-15h-8z' fill='%23D4FF3A'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
+<style>
+:root{
+  --bh:36px; --nh:68px;
+  --bg:#0A0C0F; --bg2:#0F1216; --panel:#13171C; --panel2:#1A1F26;
+  --line:rgba(237,239,234,.09); --line2:rgba(237,239,234,.18);
+  --text:#EDEFEA; --dim:#8D969F; --volt:#D4FF3A; --cyan:#46D9FF; --hot:#FF5B3A;
+  --head:"Archivo",system-ui,sans-serif; --mono:"IBM Plex Mono",ui-monospace,monospace;
+  --ease:cubic-bezier(.7,0,.2,1);
+}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;scroll-padding-top:calc(var(--bh) + var(--nh) + 12px);overflow-x:clip}
+body{font:400 16px/1.6 var(--head);color:var(--text);background:var(--bg);overflow-x:clip;-webkit-font-smoothing:antialiased}
+img,svg{display:block;max-width:100%}
+a{color:inherit}
+button,input,select{font:inherit;color:inherit}
+::selection{background:var(--volt);color:var(--bg)}
+:focus-visible{outline:2px solid var(--volt);outline-offset:3px}
+.wrap{width:min(1240px,100% - 32px);margin-inline:auto}
+.mono{font-family:var(--mono);font-size:.74rem;letter-spacing:.06em;text-transform:uppercase}
+.dim{color:var(--dim)}
+.volt{color:var(--volt)}
+h1,h2,h3{font-family:var(--head);font-stretch:125%;font-weight:800;line-height:.95;letter-spacing:-.02em;text-transform:uppercase}
+.btn{display:inline-flex;align-items:center;gap:12px;padding:15px 22px;border:1px solid var(--volt);background:var(--volt);color:var(--bg);font:600 .82rem var(--mono);letter-spacing:.06em;text-transform:uppercase;text-decoration:none;cursor:pointer;position:relative;overflow:hidden;transition:color .3s}
+.btn::before{content:"";position:absolute;inset:0;background:var(--text);transform:translateX(-101%);transition:transform .45s var(--ease)}
+.btn:hover::before{transform:none}
+.btn>*{position:relative}
+.btn--line{background:transparent;color:var(--text);border-color:var(--line2)}
+.btn--line::before{background:var(--volt)}
+.btn--line:hover{color:var(--bg)}
+.kbd{display:inline-grid;place-items:center;min-width:22px;height:22px;padding:0 5px;border:1px solid currentColor;font:600 .68rem var(--mono)}
+
+/* demo bar */
+.demo-bar{position:fixed;inset:0 0 auto;z-index:90;min-height:var(--bh);display:flex;align-items:center;justify-content:center;gap:6px 14px;flex-wrap:wrap;padding:6px 16px;background:var(--volt);color:var(--bg);font:500 .76rem/1.35 var(--mono);text-align:center}
+.demo-bar b{font-weight:600}
+.demo-bar a{font-weight:600;white-space:nowrap}
+.db-short{display:none}
+
+/* nav */
+.nav{position:fixed;inset:var(--bh) 0 auto;z-index:60;border-bottom:1px solid var(--line);background:rgba(10,12,15,.82);backdrop-filter:blur(12px)}
+.nav__in{height:var(--nh);display:flex;align-items:center;gap:28px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;font:900 1.2rem var(--head);font-stretch:125%;letter-spacing:-.01em;text-transform:uppercase}
+.logo svg{width:34px;height:34px}
+.nav__links{display:flex;gap:4px;margin-left:auto}
+.nav__links a{padding:8px 12px;text-decoration:none;font:500 .76rem var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--dim);transition:color .2s}
+.nav__links a:hover{color:var(--volt)}
+.status{display:flex;align-items:center;gap:8px;font:500 .72rem var(--mono);text-transform:uppercase;letter-spacing:.05em;color:var(--dim)}
+.status i{width:8px;height:8px;background:var(--hot)}
+.status.open i{background:var(--volt);box-shadow:0 0 12px var(--volt);animation:blink 1.6s steps(2) infinite}
+@keyframes blink{50%{opacity:.35}}
+.cart-btn{display:flex;align-items:center;gap:10px;padding:9px 14px;border:1px solid var(--line2);background:none;cursor:pointer;font:600 .76rem var(--mono);text-transform:uppercase;letter-spacing:.05em;transition:border-color .2s}
+.cart-btn:hover{border-color:var(--volt)}
+.cart-btn svg{width:18px;height:18px}
+.cart-btn .count{background:var(--volt);color:var(--bg);min-width:22px;height:22px;display:grid;place-items:center;font-size:.7rem}
+.cart-btn.bump .count{animation:bump .5s var(--ease)}
+@keyframes bump{40%{transform:scale(1.5)}}
+.progress{position:fixed;top:calc(var(--bh) + var(--nh) - 2px);left:0;height:2px;width:0;background:var(--volt);z-index:61;box-shadow:0 0 10px var(--volt)}
+
+/* hero */
+.hero{position:relative;padding:calc(var(--bh) + var(--nh) + 56px) 0 0;overflow:hidden;border-bottom:1px solid var(--line)}
+.grid-bg{position:absolute;inset:0;background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:64px 64px;mask:radial-gradient(ellipse 80% 70% at 30% 40%,#000 30%,transparent 80%);-webkit-mask:radial-gradient(ellipse 80% 70% at 30% 40%,#000 30%,transparent 80%);pointer-events:none}
+.traces{position:absolute;right:-40px;top:60px;width:62%;max-width:860px;opacity:.55;pointer-events:none}
+.traces path{fill:none;stroke:var(--line2);stroke-width:1.2}
+.traces .live{stroke:var(--volt);stroke-width:1.6;stroke-dasharray:60 900;animation:flow 5s linear infinite;filter:drop-shadow(0 0 4px var(--volt))}
+.traces .live.c{stroke:var(--cyan);filter:drop-shadow(0 0 4px var(--cyan));animation-duration:7s;animation-delay:-2s}
+.traces circle{fill:var(--bg);stroke:var(--line2);stroke-width:1.2}
+@keyframes flow{from{stroke-dashoffset:960}to{stroke-dashoffset:0}}
+.hero__in{position:relative;display:grid;grid-template-columns:1.15fr .85fr;gap:48px;align-items:end;padding-bottom:64px}
+.tag{display:inline-flex;align-items:center;gap:10px;padding:6px 10px;border:1px solid var(--line2);color:var(--dim)}
+.tag b{color:var(--volt);font-weight:600}
+.hero h1{font-size:clamp(3rem,8.4vw,7.6rem);margin:26px 0 26px;line-height:.88}
+.hero h1 .row{display:block;overflow:hidden;padding-top:.16em;margin-top:-.16em}
+.hero h1 .row>span{display:inline-block;transform:translateY(105%);animation:up .9s var(--ease) forwards;animation-delay:calc(var(--d)*.1s + .15s)}
+.hero h1 .out{-webkit-text-stroke:1.5px var(--text);color:transparent}
+.hero h1 .volt{position:relative}
+@keyframes up{to{transform:none}}
+.lead{max-width:520px;font-size:1.1rem;color:#C3C9CE}
+.hero__cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line);position:relative}
+.stats>div{padding:22px 24px;border-right:1px solid var(--line)}
+.stats>div:last-child{border-right:0}
+.stats b{display:block;font:800 clamp(1.5rem,3vw,2.3rem)/1 var(--head);font-stretch:125%}
+.stats>div>span{color:var(--dim)}
+
+/* console */
+.console{position:relative;border:1px solid var(--line2);background:linear-gradient(180deg,var(--panel),var(--bg2));opacity:0;animation:fade .8s .5s forwards}
+@keyframes fade{to{opacity:1}}
+.console__bar{display:flex;justify-content:space-between;padding:10px 14px;border-bottom:1px solid var(--line);color:var(--dim)}
+.console__bar i{display:inline-block;width:7px;height:7px;background:var(--volt);margin-right:8px}
+.console__stage{position:relative;height:230px;display:grid;place-items:center;border-bottom:1px solid var(--line);background:radial-gradient(circle at 50% 55%,rgba(212,255,58,.12),transparent 60%)}
+.console__stage svg.prod{width:150px;height:150px;color:var(--volt);transition:opacity .35s,transform .35s var(--ease)}
+.console__stage svg.prod.swap{opacity:0;transform:scale(.85) rotate(-6deg)}
+.console__stage .ring{position:absolute;width:210px;height:210px;border:1px dashed var(--line2);border-radius:50%;animation:spin 30s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.corner{position:absolute;width:12px;height:12px;border:1px solid var(--volt)}
+.corner.tl{top:10px;left:10px;border-right:0;border-bottom:0}.corner.tr{top:10px;right:10px;border-left:0;border-bottom:0}
+.corner.bl{bottom:10px;left:10px;border-right:0;border-top:0}.corner.br{bottom:10px;right:10px;border-left:0;border-top:0}
+.console__body{padding:16px 18px 18px}
+.console__body h3{font-size:1.3rem;margin:4px 0 12px;min-height:1.3em}
+.spec{display:grid;grid-template-columns:auto 1fr;gap:4px 16px;font:400 .8rem var(--mono);color:var(--dim)}
+.spec dd{color:var(--text);margin:0}
+.console__foot{display:flex;align-items:center;justify-content:space-between;margin-top:14px;padding-top:14px;border-top:1px solid var(--line)}
+.console__foot strong{font:800 1.6rem var(--head);font-stretch:125%}
+canvas#scope{display:block;width:100%;height:52px;border-top:1px solid var(--line)}
+.dots{display:flex;gap:6px}
+.dots button{width:22px;height:4px;border:0;background:var(--line2);cursor:pointer;padding:0}
+.dots button.on{background:var(--volt)}
+
+/* ticker */
+.ticker{overflow:hidden;border-bottom:1px solid var(--line);background:var(--bg2)}
+.ticker__track{display:flex;width:max-content;animation:tick 32s linear infinite}
+.ticker span{padding:16px 26px;font:800 1.05rem var(--head);font-stretch:125%;text-transform:uppercase;white-space:nowrap;border-right:1px solid var(--line)}
+.ticker span:nth-child(odd){color:transparent;-webkit-text-stroke:1px var(--dim)}
+@keyframes tick{to{transform:translateX(-50%)}}
+
+/* sections */
+.section{padding:110px 0;border-bottom:1px solid var(--line)}
+.head{display:grid;grid-template-columns:auto 1fr auto;align-items:end;gap:24px;margin-bottom:44px}
+.head .idx{font:600 .78rem var(--mono);color:var(--volt);border:1px solid var(--volt);padding:4px 8px;align-self:start}
+.head h2{font-size:clamp(2.2rem,5.2vw,4.4rem)}
+.head p{max-width:360px;color:var(--dim)}
+.wipe{clip-path:inset(0 100% 0 0);transition:clip-path 1s var(--ease)}
+.wipe.in{clip-path:inset(0 0 0 0)}
+.rise{opacity:0;transform:translateY(24px);transition:opacity .7s,transform .7s var(--ease);transition-delay:calc(var(--d,0)*70ms)}
+.rise.in{opacity:1;transform:none}
+
+/* catalog */
+.toolbar{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin-bottom:22px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{padding:9px 14px;border:1px solid var(--line2);background:none;cursor:pointer;font:500 .74rem var(--mono);text-transform:uppercase;letter-spacing:.05em;color:var(--dim);transition:all .2s}
+.chip:hover{color:var(--text);border-color:var(--text)}
+.chip.on{background:var(--volt);border-color:var(--volt);color:var(--bg)}
+.chip sup{margin-left:4px;opacity:.6}
+.tools{display:flex;gap:8px}
+.field{display:flex;align-items:center;gap:8px;border:1px solid var(--line2);padding:0 12px;height:40px;background:var(--bg2)}
+.field input,.field select{background:none;border:0;outline:0;font:400 .82rem var(--mono);height:100%}
+.field select option{background:var(--panel)}
+.field svg{width:16px;height:16px;color:var(--dim)}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line);border-left:1px solid var(--line)}
+.item{position:relative;display:flex;flex-direction:column;border-right:1px solid var(--line);border-bottom:1px solid var(--line);background:var(--bg);transition:background .3s}
+.item::after{content:"";position:absolute;inset:-1px;border:1px solid var(--volt);opacity:0;pointer-events:none;transition:opacity .25s}
+.item:hover{background:var(--bg2)}
+.item:hover::after{opacity:1}
+.item.hide{display:none}
+.item__img{position:relative;aspect-ratio:1/.78;display:grid;place-items:center;background:radial-gradient(circle at 50% 60%,rgba(70,217,255,.08),transparent 65%),repeating-linear-gradient(0deg,transparent 0 23px,var(--line) 23px 24px),repeating-linear-gradient(90deg,transparent 0 23px,var(--line) 23px 24px);overflow:hidden}
+.item__img svg{width:44%;height:auto;color:var(--text);transition:transform .5s var(--ease),color .3s}
+.item:hover .item__img svg{transform:scale(1.08) translateY(-4px);color:var(--volt)}
+.item__sku{position:absolute;top:12px;left:12px;color:var(--dim)}
+.flag{position:absolute;top:12px;right:12px;padding:3px 7px;background:var(--hot);color:var(--bg);font:600 .66rem var(--mono);text-transform:uppercase}
+.flag.new{background:var(--cyan)}
+.item__body{display:flex;flex-direction:column;gap:10px;padding:16px 18px 18px;flex:1}
+.item__body h3{font-size:1rem;font-stretch:110%;line-height:1.1;text-transform:none;letter-spacing:-.01em}
+.item__spec{display:flex;flex-wrap:wrap;gap:4px}
+.item__spec span{padding:2px 6px;border:1px solid var(--line);font:400 .68rem var(--mono);color:var(--dim)}
+.item__foot{display:flex;align-items:end;justify-content:space-between;gap:10px;margin-top:auto}
+.price b{display:block;font:800 1.25rem/1 var(--head);font-stretch:125%}
+.price s{font:400 .74rem var(--mono);color:var(--dim)}
+.stock{display:flex;align-items:center;gap:6px;font:400 .68rem var(--mono);color:var(--dim)}
+.stock i{width:6px;height:6px;background:var(--volt)}
+.stock.low i{background:var(--hot)}
+.add{width:40px;height:40px;display:grid;place-items:center;border:1px solid var(--line2);background:none;cursor:pointer;transition:all .2s;flex:none}
+.add svg{width:18px;height:18px}
+.add:hover{background:var(--volt);border-color:var(--volt);color:var(--bg)}
+.add.ok{background:var(--volt);color:var(--bg);border-color:var(--volt)}
+.empty{display:none;padding:50px;text-align:center;border:1px dashed var(--line2);color:var(--dim);margin-top:-1px}
+
+/* servis */
+.service{display:grid;grid-template-columns:1fr 1fr;gap:0;border:1px solid var(--line)}
+.prices{padding:30px;border-right:1px solid var(--line)}
+.prices table{width:100%;border-collapse:collapse}
+.prices td{padding:14px 0;border-bottom:1px dashed var(--line2);vertical-align:top}
+.prices td:last-child{text-align:right;font:600 .9rem var(--mono);white-space:nowrap;padding-left:16px}
+.prices td small{display:block;color:var(--dim);font:400 .72rem var(--mono);margin-top:2px}
+.prices tr:hover td:first-child{color:var(--volt)}
+.tracker{padding:30px;background:var(--bg2);position:relative}
+.tracker h3{font-size:1.5rem;margin:6px 0 10px}
+.tracker form{display:flex;margin:22px 0 8px}
+.tracker input{flex:1;min-width:0;height:52px;padding:0 16px;border:1px solid var(--line2);border-right:0;background:var(--bg);font:500 1rem var(--mono);text-transform:uppercase;letter-spacing:.08em;outline:0}
+.tracker input:focus{border-color:var(--volt)}
+.tracker .btn{height:52px}
+.timeline{list-style:none;padding:0;margin:26px 0 0;display:grid;gap:0}
+.timeline li{position:relative;display:grid;grid-template-columns:28px 1fr auto;gap:14px;align-items:start;padding:0 0 22px}
+.timeline li::before{content:"";position:absolute;left:13px;top:24px;bottom:0;width:1px;background:var(--line2)}
+.timeline li:last-child::before{display:none}
+.timeline .pt{width:28px;height:28px;border:1px solid var(--line2);display:grid;place-items:center;font:600 .7rem var(--mono);color:var(--dim);background:var(--bg2);position:relative;z-index:1;transition:all .4s}
+.timeline li.done .pt{background:var(--volt);border-color:var(--volt);color:var(--bg)}
+.timeline li.done::before{background:var(--volt)}
+.timeline li.now .pt{border-color:var(--cyan);color:var(--cyan);box-shadow:0 0 0 4px rgba(70,217,255,.15);animation:blink 1.2s steps(2) infinite}
+.timeline b{display:block;font-weight:700}
+.timeline span{color:var(--dim);font-size:.88rem}
+.timeline time{font:400 .72rem var(--mono);color:var(--dim)}
+.ticket{display:none;margin-top:8px;padding:14px 16px;border:1px solid var(--line2);font:400 .82rem var(--mono);color:var(--dim)}
+.ticket.show{display:block}
+.ticket b{color:var(--text)}
+
+/* trade-in */
+.trade{display:grid;grid-template-columns:1.1fr .9fr;border:1px solid var(--line)}
+.trade__form{padding:30px;display:grid;gap:26px;border-right:1px solid var(--line)}
+.trade__form legend,.lbl{display:block;margin-bottom:10px;color:var(--dim)}
+fieldset{border:0;padding:0}
+.seg{display:grid;grid-template-columns:repeat(4,1fr);border:1px solid var(--line2)}
+.seg label{position:relative;cursor:pointer}
+.seg input{position:absolute;opacity:0}
+.seg span{display:flex;flex-direction:column;align-items:center;gap:6px;padding:14px 6px;border-right:1px solid var(--line2);font:500 .72rem var(--mono);text-transform:uppercase;text-align:center;color:var(--dim);transition:all .2s}
+.seg label:last-child span{border-right:0}
+.seg svg{width:28px;height:28px}
+.seg input:checked+span{background:var(--volt);color:var(--bg)}
+.seg input:focus-visible+span{outline:2px solid var(--volt);outline-offset:-4px}
+.seg--3{grid-template-columns:repeat(3,1fr)}
+input[type=range]{width:100%;accent-color:var(--volt);height:24px}
+.range-row{display:flex;justify-content:space-between;color:var(--dim)}
+.trade__out{padding:30px;display:flex;flex-direction:column;justify-content:space-between;gap:24px;background:linear-gradient(160deg,rgba(212,255,58,.1),transparent 55%),var(--bg2)}
+.big{font:900 clamp(2.8rem,6vw,4.6rem)/1 var(--head);font-stretch:125%;color:var(--volt);text-shadow:0 0 30px rgba(212,255,58,.25)}
+.bonus{display:flex;gap:12px;align-items:center;padding:14px;border:1px dashed var(--volt);font-size:.92rem}
+.bonus b{font:800 1.1rem var(--head);font-stretch:125%;color:var(--volt);white-space:nowrap}
+.meter{display:flex;gap:3px;margin-top:14px}
+.meter i{flex:1;height:10px;background:var(--line2);transition:background .3s}
+.meter i.on{background:var(--volt)}
+
+/* why */
+.why{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line);border-left:1px solid var(--line)}
+.why article{padding:28px 24px 32px;border-right:1px solid var(--line);border-bottom:1px solid var(--line);position:relative;overflow:hidden}
+.why article::before{content:"";position:absolute;left:0;top:0;height:2px;width:0;background:var(--volt);transition:width .6s var(--ease)}
+.why article:hover::before{width:100%}
+.why .n{font:900 3.4rem/1 var(--head);font-stretch:125%;color:transparent;-webkit-text-stroke:1px var(--line2);transition:-webkit-text-stroke-color .3s}
+.why article:hover .n{-webkit-text-stroke-color:var(--volt)}
+.why h3{font-size:1.1rem;margin:18px 0 10px;font-stretch:110%}
+.why p{color:var(--dim);font-size:.94rem}
+
+/* store */
+.store{display:grid;grid-template-columns:.9fr 1.1fr;border:1px solid var(--line)}
+.store__info{padding:30px;border-right:1px solid var(--line);display:flex;flex-direction:column;gap:24px}
+.store__info address{font-style:normal;font-size:1.3rem;font-weight:700;font-stretch:110%;line-height:1.3}
+.hours{width:100%;border-collapse:collapse;font:400 .86rem var(--mono)}
+.hours td{padding:8px 0;border-bottom:1px solid var(--line)}
+.hours td:last-child{text-align:right}
+.hours tr.today td{color:var(--volt)}
+.hours tr.today td:first-child::before{content:"▶ "}
+.map{position:relative;min-height:420px;background:var(--bg2);overflow:hidden}
+.map svg{position:absolute;inset:0;width:100%;height:100%}
+.map .street{stroke:var(--line2);fill:none}
+.map .street.main{stroke:rgba(237,239,234,.28);stroke-width:14}
+.map .river{stroke:rgba(70,217,255,.22);fill:none;stroke-width:26}
+.map text{font:500 11px var(--mono);fill:var(--dim);letter-spacing:.08em;text-transform:uppercase}
+.pin{position:absolute;left:58%;top:44%;transform:translate(-50%,-100%)}
+.pin b{display:block;padding:8px 12px;background:var(--volt);color:var(--bg);font:700 .8rem var(--mono);text-transform:uppercase;white-space:nowrap}
+.pin::after{content:"";display:block;width:2px;height:22px;background:var(--volt);margin:0 auto}
+.pin::before{content:"";position:absolute;left:50%;bottom:-8px;width:16px;height:16px;margin-left:-8px;border-radius:50%;border:2px solid var(--volt);animation:ping 1.8s ease-out infinite}
+@keyframes ping{from{transform:scale(.4);opacity:1}to{transform:scale(2.6);opacity:0}}
+
+/* footer */
+.footer{padding:60px 0 120px}
+.footer__big{font:900 clamp(3rem,15vw,13rem)/.8 var(--head);font-stretch:125%;text-transform:uppercase;color:transparent;-webkit-text-stroke:1px var(--line2);letter-spacing:-.03em;user-select:none}
+.footer__row{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;margin-top:30px;padding-top:20px;border-top:1px solid var(--line);color:var(--dim)}
+.footer__row a{color:var(--volt)}
+
+/* drawer */
+.scrim{position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:95;opacity:0;pointer-events:none;transition:opacity .3s}
+.drawer{position:fixed;top:0;right:0;bottom:0;width:min(420px,100%);z-index:96;background:var(--panel);border-left:1px solid var(--line2);display:flex;flex-direction:column;transform:translateX(100%);visibility:hidden;transition:transform .45s var(--ease),visibility 0s .45s}
+body.cart-open .scrim{opacity:1;pointer-events:auto}
+body.cart-open .drawer{transform:none;visibility:visible;transition:transform .45s var(--ease)}
+.drawer__head{display:flex;justify-content:space-between;align-items:center;padding:20px 22px;border-bottom:1px solid var(--line)}
+.drawer__head h3{font-size:1.2rem}
+.x{width:38px;height:38px;border:1px solid var(--line2);background:none;cursor:pointer;font-size:1.2rem}
+.x:hover{border-color:var(--volt);color:var(--volt)}
+.lines{flex:1;overflow:auto;padding:8px 22px;list-style:none}
+.lines li{display:grid;grid-template-columns:48px 1fr auto;gap:12px;align-items:center;padding:14px 0;border-bottom:1px solid var(--line)}
+.lines li svg{width:48px;height:48px;padding:8px;border:1px solid var(--line);color:var(--volt)}
+.lines b{display:block;font-size:.92rem;line-height:1.2}
+.lines span{font:400 .74rem var(--mono);color:var(--dim)}
+.qty{display:flex;align-items:center;border:1px solid var(--line2)}
+.qty button{width:28px;height:28px;border:0;background:none;cursor:pointer}
+.qty button:hover{color:var(--volt)}
+.qty output{min-width:22px;text-align:center;font:500 .8rem var(--mono)}
+.lines .none{display:block;padding:40px 0;text-align:center;color:var(--dim);border:0}
+.drawer__foot{padding:20px 22px;border-top:1px solid var(--line);display:grid;gap:14px}
+.total{display:flex;justify-content:space-between;align-items:baseline}
+.total strong{font:800 1.6rem var(--head);font-stretch:125%}
+.drawer__foot .btn{justify-content:center}
+.drawer__foot .btn[disabled]{opacity:.35;pointer-events:none}
+.done-msg{display:none;padding:14px;border:1px solid var(--volt);font:400 .8rem var(--mono);color:var(--volt)}
+.done-msg.show{display:block}
+
+/* mobile bar */
+.mbar{display:none}
+
+@media (max-width:1060px){
+  .grid{grid-template-columns:repeat(3,1fr)}
+  .why{grid-template-columns:1fr 1fr}
+  .nav__links{display:none}
+  .status{margin-left:auto}
+}
+@media (max-width:900px){
+  .hero__in,.service,.trade,.store{grid-template-columns:minmax(0,1fr)}
+  .prices,.trade__form,.store__info{border-right:0;border-bottom:1px solid var(--line)}
+  .traces{width:120%;right:-30%;opacity:.3}
+  .stats{grid-template-columns:1fr 1fr}
+  .stats>div:nth-child(2){border-right:0}
+  .stats>div:nth-child(-n+2){border-bottom:1px solid var(--line)}
+  .head{grid-template-columns:auto 1fr}
+  .head p{grid-column:1/-1}
+  .grid{grid-template-columns:1fr 1fr}
+}
+@media (max-width:640px){
+  :root{--bh:46px;--nh:60px}
+  .db-long{display:none}.db-short{display:inline}
+  .status span{display:none}
+  .cart-btn .lbl-t{display:none}
+  .section{padding:76px 0}
+  .hero h1{font-size:clamp(2.5rem,12.5vw,4rem)}
+  .prices,.tracker,.trade__form,.trade__out,.store__info{padding:22px 18px}
+  .tools{width:100%}.tools .field{flex:1}.tools .field input{width:100%}
+  .chips{flex-wrap:nowrap;overflow-x:auto;margin:0 -16px;padding:0 16px 4px;scrollbar-width:none}
+  .chip{white-space:nowrap}
+  .item__body{padding:12px 12px 14px}
+  .item__body h3{font-size:.88rem}
+  .item__spec span:nth-child(n+3){display:none}
+  .price b{font-size:1.02rem}
+  .add{width:34px;height:34px}
+  .stats>div{padding:16px}
+  .seg span{font-size:.62rem;padding:12px 2px}
+  .map{min-height:300px}
+  .mbar{position:fixed;left:0;right:0;bottom:0;z-index:70;display:grid;grid-template-columns:1fr 1fr;border-top:1px solid var(--line2);background:var(--panel);transform:translateY(100%);transition:transform .4s var(--ease)}
+  .mbar.show{transform:none}
+  .mbar a,.mbar button{display:flex;align-items:center;justify-content:center;gap:8px;height:56px;border:0;background:none;font:600 .78rem var(--mono);text-transform:uppercase;text-decoration:none;cursor:pointer}
+  .mbar button{background:var(--volt);color:var(--bg)}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .hero h1 .row>span{transform:none}
+  .console{opacity:1}
+  .wipe{clip-path:none}.rise{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+<div class="demo-bar" role="note">
+  <span class="db-short"><b>Fiktivní obchod.</b> Ukázka webu od studia Budlab.</span>
+  <span class="db-long"><b>Fiktivní obchod.</b> Voltárna neexistuje: je to koncept webu od studia Budlab do portfolia. Produkty, ceny i adresa jsou smyšlené.</span>
+  <a href="../../">Budlab →</a>
+</div>
+
+<!-- icon sprite -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-bolt" viewBox="0 0 32 32"><rect width="32" height="32" fill="currentColor"/><path d="M18 3 7 18h8l-2 11 11-15h-8z" fill="#0A0C0F"/></symbol>
+    <symbol id="i-cart" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 4h2.5l2.2 11h10.6L20.5 7H7"/><circle cx="9" cy="19.5" r="1.3"/><circle cx="17" cy="19.5" r="1.3"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m5 12.5 4.5 4.5L19 7.5"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></symbol>
+    <symbol id="i-phone-call" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a1 1 0 0 1-1 1A16 16 0 0 1 4 5a1 1 0 0 1 1-1z"/></symbol>
+
+    <symbol id="p-headphones" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><path d="M12 38V32a20 20 0 0 1 40 0v6"/><rect x="8" y="36" width="12" height="18" rx="3"/><rect x="44" y="36" width="12" height="18" rx="3"/><path d="M20 42h-2M46 42h-2" opacity=".5"/></symbol>
+    <symbol id="p-speaker" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="16" y="6" width="32" height="52" rx="6"/><circle cx="32" cy="38" r="10"/><circle cx="32" cy="38" r="3"/><circle cx="32" cy="17" r="4"/></symbol>
+    <symbol id="p-buds" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><rect x="10" y="30" width="44" height="26" rx="12"/><path d="M10 40h44"/><path d="M22 30v-8a6 6 0 0 1 12 0M30 30v-6"/><path d="M42 30v-12a5 5 0 0 0-10 0"/><circle cx="32" cy="47" r="1.6" fill="currentColor"/></symbol>
+    <symbol id="p-phone" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="18" y="4" width="28" height="56" rx="6"/><path d="M28 9h8"/><rect x="22" y="15" width="20" height="36" opacity=".45"/><circle cx="32" cy="55" r="1.6" fill="currentColor"/></symbol>
+    <symbol id="p-watch" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M24 14l2-10h12l2 10M24 50l2 10h12l2-10"/><rect x="18" y="14" width="28" height="36" rx="8"/><path d="M32 24v8l5 4"/><path d="M46 28h3"/></symbol>
+    <symbol id="p-laptop" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><rect x="12" y="12" width="40" height="28" rx="2"/><path d="M4 48h56l-4-8H8z"/><path d="M28 44h8"/><path d="M18 18h14" opacity=".45"/></symbol>
+    <symbol id="p-monitor" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="6" y="8" width="52" height="34" rx="2"/><path d="M26 42l-2 12M38 42l2 12M20 54h24"/><path d="M12 36l12-12 8 8 6-6 14 10" opacity=".45"/></symbol>
+    <symbol id="p-keyboard" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="4" y="18" width="56" height="28" rx="3"/><path d="M11 26h4M19 26h4M27 26h4M35 26h4M43 26h4M51 26h2M13 33h4M21 33h4M29 33h4M37 33h4M45 33h4M20 40h24"/></symbol>
+    <symbol id="p-bulb" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><path d="M22 40c-5-4-8-9-8-15a18 18 0 0 1 36 0c0 6-3 11-8 15v6H22z"/><path d="M24 52h16M27 58h10"/><path d="M28 40l-2-12 6 4 6-4-2 12" opacity=".5"/></symbol>
+    <symbol id="p-thermo" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="32" cy="32" r="24"/><circle cx="32" cy="32" r="16" opacity=".45"/><path d="M32 8v6M32 50v6M8 32h6M50 32h6"/><path d="M27 34h10" /><path d="M32 24v4"/></symbol>
+    <symbol id="p-cam" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="32" cy="26" r="18"/><circle cx="32" cy="26" r="8"/><circle cx="32" cy="26" r="2.5" fill="currentColor"/><path d="M24 44l-4 14h24l-4-14"/><circle cx="44" cy="15" r="1.5" fill="currentColor"/></symbol>
+    <symbol id="p-charger" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><rect x="16" y="18" width="32" height="38" rx="5"/><path d="M26 18V6M38 18V6"/><path d="M34 26l-7 11h6l-3 11 8-13h-6z"/></symbol>
+    <symbol id="p-power" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="12" y="8" width="40" height="50" rx="6"/><path d="M22 4h20"/><rect x="20" y="40" width="5" height="10" fill="currentColor"/><rect x="29" y="40" width="5" height="10" fill="currentColor"/><rect x="38" y="40" width="5" height="10" opacity=".4" fill="currentColor"/><path d="M22 20h20" opacity=".45"/></symbol>
+    <symbol id="p-tablet" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="10" y="6" width="44" height="52" rx="5"/><rect x="16" y="12" width="32" height="38" opacity=".45"/><circle cx="32" cy="54" r="1.6" fill="currentColor"/></symbol>
+  </defs>
+</svg>
+
+<header class="nav">
+  <div class="wrap nav__in">
+    <a class="logo" href="#top" aria-label="Voltárna, domů"><svg><use href="#i-bolt"/></svg>Voltárna</a>
+    <nav class="nav__links" aria-label="Menu">
+      <a href="#katalog">Katalog</a><a href="#servis">Servis</a><a href="#vykup">Výkup</a><a href="#prodejna">Prodejna</a>
+    </nav>
+    <div class="status" id="status"><i></i><span>Načítám…</span></div>
+    <button class="cart-btn" id="cartBtn" aria-label="Otevřít košík"><svg><use href="#i-cart"/></svg><span class="lbl-t">Košík</span><span class="count" id="cartCount">0</span></button>
+  </div>
+</header>
+<div class="progress"></div>
+
+<main id="top">
+<!-- HERO -->
+<section class="hero">
+  <div class="grid-bg"></div>
+  <svg class="traces" viewBox="0 0 800 520" aria-hidden="true">
+    <path d="M0 80h240l40 40h200l40-40h280"/>
+    <path d="M0 200h120l60 60h260l30-30h330"/>
+    <path d="M100 520V380l60-60h220l40 40v160"/>
+    <path d="M520 0v120l60 60v120l-40 40v180"/>
+    <path d="M800 300H660l-40 40H460"/>
+    <path class="live" d="M0 80h240l40 40h200l40-40h280"/>
+    <path class="live c" d="M100 520V380l60-60h220l40 40v160"/>
+    <path class="live" d="M520 0v120l60 60v120l-40 40v180" style="animation-delay:-3s"/>
+    <circle cx="280" cy="120" r="5"/><circle cx="480" cy="120" r="5"/><circle cx="180" cy="260" r="5"/><circle cx="580" cy="180" r="5"/><circle cx="380" cy="320" r="5"/><circle cx="620" cy="340" r="5"/>
+  </svg>
+  <div class="wrap hero__in">
+    <div>
+      <span class="tag mono"><b>●</b> České Budějovice · elektro od 2014</span>
+      <h1>
+        <span class="row"><span style="--d:0">Technika,</span></span>
+        <span class="row"><span style="--d:1" class="out">která</span></span>
+        <span class="row"><span style="--d:2" class="volt">dává smysl.</span></span>
+      </h1>
+      <p class="lead">Prodejna elektroniky, kde vám poradí člověk, ne algoritmus. Objednejte online, vyzvedněte za 2 hodiny, opravíme a vykoupíme i starý telefon.</p>
+      <div class="hero__cta">
+        <a class="btn" href="#katalog"><span>Prohlédnout katalog</span><span>→</span></a>
+        <a class="btn btn--line" href="#servis"><span>Stav opravy</span></a>
+      </div>
+    </div>
+    <aside class="console" aria-label="Doporučený produkt">
+      <div class="console__bar mono"><span><i></i>Tip týdne</span><span id="featIdx">01 / 04</span></div>
+      <div class="console__stage">
+        <span class="ring"></span>
+        <span class="corner tl"></span><span class="corner tr"></span><span class="corner bl"></span><span class="corner br"></span>
+        <svg class="prod" id="featIcon"><use href="#p-headphones"/></svg>
+      </div>
+      <canvas id="scope" aria-hidden="true"></canvas>
+      <div class="console__body">
+        <span class="mono dim" id="featSku">VLT-A700</span>
+        <h3 id="featName">Pulse ANC 700</h3>
+        <dl class="spec" id="featSpec"></dl>
+        <div class="console__foot">
+          <strong id="featPrice">3 990 Kč</strong>
+          <div class="dots" id="featDots"></div>
+        </div>
+      </div>
+    </aside>
+  </div>
+  <div class="wrap stats">
+    <div><b><span class="count" data-to="2400">0</span>+</b><span class="mono">produktů skladem</span></div>
+    <div><b>2 h</b><span class="mono">vyzvednutí na prodejně</span></div>
+    <div><b><span class="count" data-to="48">0</span> h</b><span class="mono">běžná oprava</span></div>
+    <div><b><span class="count" data-to="30">0</span> dní</b><span class="mono">na vrácení</span></div>
+  </div>
+</section>
+
+<div class="ticker" aria-hidden="true"><div class="ticker__track">
+  <span>Audio</span><span>Telefony</span><span>Počítače</span><span>Chytrá domácnost</span><span>Příslušenství</span><span>Servis</span><span>Výkup</span>
+  <span>Audio</span><span>Telefony</span><span>Počítače</span><span>Chytrá domácnost</span><span>Příslušenství</span><span>Servis</span><span>Výkup</span>
+</div></div>
+
+<!-- KATALOG -->
+<section class="section" id="katalog">
+  <div class="wrap">
+    <div class="head">
+      <span class="idx">01</span>
+      <h2 class="wipe">Katalog</h2>
+      <p class="rise">Vybraných 16 kousků, které na prodejně opravdu máme. Přidejte do košíku a rezervujte k vyzvednutí.</p>
+    </div>
+    <div class="toolbar">
+      <div class="chips" id="chips" role="tablist" aria-label="Kategorie"></div>
+      <div class="tools">
+        <label class="field"><svg><use href="#i-search"/></svg><input id="q" type="search" placeholder="Hledat…" aria-label="Hledat produkt"></label>
+        <label class="field"><select id="sort" aria-label="Řazení">
+          <option value="top">Doporučené</option><option value="asc">Nejlevnější</option><option value="desc">Nejdražší</option>
+        </select></label>
+      </div>
+    </div>
+    <div class="grid" id="grid"></div>
+    <p class="empty" id="empty">Nic jsme nenašli. Zkuste jiné slovo, nebo se zeptejte na prodejně.</p>
+  </div>
+</section>
+
+<!-- SERVIS -->
+<section class="section" id="servis">
+  <div class="wrap">
+    <div class="head">
+      <span class="idx">02</span>
+      <h2 class="wipe">Servis</h2>
+      <p class="rise">Opravujeme přímo na prodejně. Cenu řekneme předem, diagnostika je zdarma.</p>
+    </div>
+    <div class="service rise">
+      <div class="prices">
+        <span class="mono dim">Ceník oprav</span>
+        <table>
+          <tr><td>Výměna displeje telefonu<small>originální nebo kvalitní náhradní díl</small></td><td>od 1 290 Kč</td></tr>
+          <tr><td>Výměna baterie<small>telefon, tablet, hodinky</small></td><td>od 690 Kč</td></tr>
+          <tr><td>Čištění notebooku + nová pasta<small>tišší chod, nižší teploty</small></td><td>890 Kč</td></tr>
+          <tr><td>Přenos dat na nový telefon<small>fotky, kontakty, aplikace</small></td><td>390 Kč</td></tr>
+          <tr><td>Instalace chytré domácnosti<small>žárovky, termostat, kamery</small></td><td>od 590 Kč</td></tr>
+          <tr><td>Diagnostika<small>když nevíte, co se děje</small></td><td class="volt">zdarma</td></tr>
+        </table>
+      </div>
+      <div class="tracker">
+        <span class="mono volt">Online · 24/7</span>
+        <h3>Kde je moje oprava?</h3>
+        <p class="dim">Číslo zakázky najdete na předávacím protokolu.</p>
+        <form id="trackForm">
+          <input id="trackIn" value="VLT-2048" maxlength="10" aria-label="Číslo zakázky" autocomplete="off">
+          <button class="btn" type="submit"><span>Ověřit</span></button>
+        </form>
+        <span class="mono dim">Zkuste třeba VLT-2048 nebo VLT-1307</span>
+        <div class="ticket" id="ticket"></div>
+        <ol class="timeline" id="timeline">
+          <li><span class="pt">1</span><div><b>Přijato</b><span>Zařízení je u nás</span></div><time></time></li>
+          <li><span class="pt">2</span><div><b>Diagnostika</b><span>Hledáme příčinu</span></div><time></time></li>
+          <li><span class="pt">3</span><div><b>Oprava</b><span>Technik na tom pracuje</span></div><time></time></li>
+          <li><span class="pt">4</span><div><b>Připraveno</b><span>Můžete si přijít</span></div><time></time></li>
+        </ol>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- VÝKUP -->
+<section class="section" id="vykup">
+  <div class="wrap">
+    <div class="head">
+      <span class="idx">03</span>
+      <h2 class="wipe">Výkup</h2>
+      <p class="rise">Starý telefon v šuplíku? Spočítejte si, kolik za něj dostanete. Použité díly recyklujeme.</p>
+    </div>
+    <div class="trade rise">
+      <form class="trade__form" id="tradeForm" onsubmit="return false">
+        <fieldset>
+          <legend class="mono">1 · Co nám přinesete</legend>
+          <div class="seg">
+            <label><input type="radio" name="dev" value="phone" checked><span><svg><use href="#p-phone"/></svg>Telefon</span></label>
+            <label><input type="radio" name="dev" value="laptop"><span><svg><use href="#p-laptop"/></svg>Notebook</span></label>
+            <label><input type="radio" name="dev" value="tablet"><span><svg><use href="#p-tablet"/></svg>Tablet</span></label>
+            <label><input type="radio" name="dev" value="watch"><span><svg><use href="#p-watch"/></svg>Hodinky</span></label>
+          </div>
+        </fieldset>
+        <div>
+          <label class="lbl mono" for="age">2 · Stáří zařízení: <span class="volt" id="ageOut">2 roky</span></label>
+          <input type="range" id="age" min="0" max="6" value="2">
+          <div class="range-row mono"><span>nové</span><span>6+ let</span></div>
+        </div>
+        <fieldset>
+          <legend class="mono">3 · Stav</legend>
+          <div class="seg seg--3">
+            <label><input type="radio" name="cond" value="1" checked><span>Jako nové</span></label>
+            <label><input type="radio" name="cond" value=".7"><span>Běžné stopy</span></label>
+            <label><input type="radio" name="cond" value=".35"><span>Poškozené</span></label>
+          </div>
+        </fieldset>
+      </form>
+      <div class="trade__out">
+        <div>
+          <span class="mono dim">Orientační výkupní cena</span>
+          <div class="big"><span id="tradeVal">4 200</span> Kč</div>
+          <div class="meter" id="meter" aria-hidden="true"></div>
+        </div>
+        <div class="bonus"><b>+10 %</b><span>když částku použijete jako slevu na nový nákup u nás.</span></div>
+        <p class="mono dim">Finální cenu potvrdí technik na prodejně za 5 minut.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROČ -->
+<section class="section">
+  <div class="wrap">
+    <div class="head">
+      <span class="idx">04</span>
+      <h2 class="wipe">Proč Voltárna</h2>
+      <p class="rise">Malá prodejna, velký sklad. A lidi, kteří technice rozumí.</p>
+    </div>
+    <div class="why">
+      <article class="rise" style="--d:0"><span class="n">01</span><h3>Poradíme bez nátlaku</h3><p>Řekneme i to, že dražší model nepotřebujete. Radši se vrátíte.</p></article>
+      <article class="rise" style="--d:1"><span class="n">02</span><h3>Vyzvednutí do 2 h</h3><p>Zboží skladem rezervujete online a vyzvednete ještě ten den.</p></article>
+      <article class="rise" style="--d:2"><span class="n">03</span><h3>Servis na místě</h3><p>Žádné posílání do Prahy. Většinu oprav zvládneme do 48 hodin.</p></article>
+      <article class="rise" style="--d:3"><span class="n">04</span><h3>Zpětný odběr</h3><p>Starou elektroniku odebereme zdarma a postaráme se o recyklaci.</p></article>
+    </div>
+  </div>
+</section>
+
+<!-- PRODEJNA -->
+<section class="section" id="prodejna">
+  <div class="wrap">
+    <div class="head">
+      <span class="idx">05</span>
+      <h2 class="wipe">Prodejna</h2>
+      <p class="rise">Pět minut pěšky od náměstí. Parkování ve dvoře pro zákazníky.</p>
+    </div>
+    <div class="store rise">
+      <div class="store__info">
+        <div>
+          <span class="mono dim">Adresa (smyšlená)</span>
+          <address>Pražská třída 2048<br>370 01 České Budějovice</address>
+        </div>
+        <table class="hours" id="hours">
+          <tr data-d="1"><td>Pondělí</td><td>9:00 – 18:00</td></tr>
+          <tr data-d="2"><td>Úterý</td><td>9:00 – 18:00</td></tr>
+          <tr data-d="3"><td>Středa</td><td>9:00 – 18:00</td></tr>
+          <tr data-d="4"><td>Čtvrtek</td><td>9:00 – 19:00</td></tr>
+          <tr data-d="5"><td>Pátek</td><td>9:00 – 18:00</td></tr>
+          <tr data-d="6"><td>Sobota</td><td>9:00 – 13:00</td></tr>
+          <tr data-d="0"><td>Neděle</td><td>zavřeno</td></tr>
+        </table>
+        <div class="hero__cta" style="margin:0">
+          <a class="btn" href="tel:+420387000000"><span>387 000 000</span></a>
+          <a class="btn btn--line" href="mailto:prodejna@voltarna.example"><span>Napsat e-mail</span></a>
+        </div>
+      </div>
+      <div class="map" aria-label="Schematická mapa okolí prodejny">
+        <svg viewBox="0 0 600 420" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+          <path class="river" d="M-20 360C120 330 160 390 300 370S520 300 640 330"/>
+          <path class="street main" d="M-20 190H640"/>
+          <path class="street main" d="M350 -20V440"/>
+          <path class="street" d="M-20 90H640M-20 280H640M120 -20V440M230 -20V440M480 -20V440M560 -20V440" stroke-width="5"/>
+          <path class="street" d="M40 -20 260 440" stroke-width="3" opacity=".6"/>
+          <rect x="146" y="112" width="60" height="56" fill="none" stroke="rgba(237,239,234,.25)" stroke-dasharray="4 4"/>
+          <text x="140" y="104">Náměstí</text>
+          <text x="20" y="182">Pražská třída</text>
+          <text x="360" y="20">Lannova</text>
+          <text x="440" y="400">Malše</text>
+          <text x="380" y="270">P zákazníci</text>
+        </svg>
+        <div class="pin"><b>⚡ Voltárna</b></div>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="footer">
+  <div class="wrap">
+    <div class="footer__big" aria-hidden="true">Voltárna</div>
+    <div class="footer__row mono">
+      <span>© 2026 Voltárna · fiktivní obchod</span>
+      <span>Koncept webu: <a href="../../">Budlab</a>, České Budějovice</span>
+    </div>
+  </div>
+</footer>
+
+<!-- cart drawer -->
+<div class="scrim" id="scrim"></div>
+<aside class="drawer" id="drawer" aria-label="Košík" aria-hidden="true">
+  <div class="drawer__head"><h3>Košík</h3><button class="x" id="closeCart" aria-label="Zavřít košík">×</button></div>
+  <ul class="lines" id="lines"></ul>
+  <div class="drawer__foot">
+    <div class="total"><span class="mono dim">Celkem</span><strong id="total">0 Kč</strong></div>
+    <button class="btn" id="reserve"><span>Rezervovat k vyzvednutí</span><span>→</span></button>
+    <p class="done-msg" id="doneMsg"></p>
+  </div>
+</aside>
+
+<div class="mbar" id="mbar">
+  <a href="tel:+420387000000"><svg width="18" height="18"><use href="#i-phone-call"/></svg>Zavolat</a>
+  <button id="mcart"><svg width="18" height="18"><use href="#i-cart"/></svg>Košík · <span id="mcount">0</span></button>
+</div>
+
+<script>
+(() => {
+  const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const kc = n => n.toLocaleString('cs-CZ').replace(/ /g, ' ') + ' Kč';
+
+  const CATS = { audio: 'Audio', phone: 'Telefony', pc: 'Počítače', smart: 'Chytrá domácnost', acc: 'Příslušenství' };
+  const P = [
+    { id: 'A700', cat: 'audio', name: 'Sluchátka Pulse ANC 700', icon: 'headphones', price: 3990, old: 4690, spec: ['ANC', '40 h', 'USB-C'], flag: 'sale' },
+    { id: 'A120', cat: 'audio', name: 'Reproduktor Boxa Mini 2', icon: 'speaker', price: 1290, spec: ['IP67', '12 h', 'BT 5.3'] },
+    { id: 'A055', cat: 'audio', name: 'Pecky Air S', icon: 'buds', price: 1790, spec: ['ANC', '6+24 h', 'Qi'], flag: 'new' },
+    { id: 'T912', cat: 'phone', name: 'Telefon Nova 12 Pro 256 GB', icon: 'phone', price: 14990, spec: ['6,7″ OLED', '5 000 mAh', '5G'] },
+    { id: 'T910', cat: 'phone', name: 'Telefon Nova 12 128 GB', icon: 'phone', price: 9490, old: 9990, spec: ['6,4″ OLED', '4 500 mAh', '5G'], flag: 'sale', low: true },
+    { id: 'W300', cat: 'phone', name: 'Hodinky Puls Fit', icon: 'watch', price: 2990, spec: ['GPS', 'SpO2', '10 dní'] },
+    { id: 'T110', cat: 'phone', name: 'Tablet Pad 11', icon: 'tablet', price: 7490, spec: ['11″', '8/128 GB', 'Wi-Fi 6'] },
+    { id: 'N140', cat: 'pc', name: 'Notebook Linea 14', icon: 'laptop', price: 22490, spec: ['16 GB', '1 TB SSD', '1,2 kg'], flag: 'new' },
+    { id: 'M270', cat: 'pc', name: 'Monitor Vista 27 QHD', icon: 'monitor', price: 6790, spec: ['27″', '165 Hz', 'IPS'] },
+    { id: 'K087', cat: 'pc', name: 'Klávesnice Klik TKL', icon: 'keyboard', price: 1890, spec: ['mech.', 'RGB', 'USB-C'], low: true },
+    { id: 'S027', cat: 'smart', name: 'Chytrá žárovka Luma E27', icon: 'bulb', price: 349, spec: ['RGB', 'Wi-Fi', '9 W'] },
+    { id: 'S500', cat: 'smart', name: 'Termostat Tempo', icon: 'thermo', price: 2490, old: 2890, spec: ['aplikace', 'kotel', 'baterie'], flag: 'sale' },
+    { id: 'S2K0', cat: 'smart', name: 'Kamera Oko 2K', icon: 'cam', price: 1190, spec: ['2K', 'noční', 'microSD'] },
+    { id: 'C065', cat: 'acc', name: 'Nabíječka GaN 65 W', icon: 'charger', price: 890, spec: ['65 W', '3 porty', 'GaN'] },
+    { id: 'C200', cat: 'acc', name: 'Powerbanka 20 000 mAh', icon: 'power', price: 790, spec: ['20 Ah', '22,5 W', 'USB-C'] },
+    { id: 'C011', cat: 'acc', name: 'Sklo + kryt Nova 12', icon: 'phone', price: 449, spec: ['9H', 'MagSafe', 'set'] }
+  ];
+  const ico = n => `<svg viewBox="0 0 64 64"><use href="#p-${n}"/></svg>`;
+
+  // nav, progress, mobile bar
+  const prog = $('.progress'), mbar = $('#mbar');
+  const onScroll = () => {
+    const h = document.documentElement.scrollHeight - innerHeight;
+    prog.style.width = (h > 0 ? scrollY / h * 100 : 0) + '%';
+    mbar.classList.toggle('show', scrollY > innerHeight * .5);
+  };
+  addEventListener('scroll', onScroll, { passive: true }); onScroll();
+
+  // reveal
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); $$('.wipe', e.target).forEach(w => w.classList.add('in')); io.unobserve(e.target); } }), { threshold: .12 });
+  const watch = el => io.observe(el);
+  $$('.rise').forEach(watch);
+  $$('.head').forEach(watch);
+
+  // count up
+  const cio = new IntersectionObserver(es => es.forEach(e => {
+    if (!e.isIntersecting) return; cio.unobserve(e.target);
+    const el = e.target, to = +el.dataset.to, t0 = performance.now(), dur = reduce ? 0 : 1300;
+    const step = t => { const k = dur ? Math.min(1, (t - t0) / dur) : 1; el.textContent = Math.round(to * (1 - Math.pow(1 - k, 3))).toLocaleString('cs-CZ').replace(/ /g, ' '); if (k < 1) requestAnimationFrame(step); };
+    requestAnimationFrame(step);
+  }));
+  $$('.count[data-to]').forEach(el => cio.observe(el));
+
+  // open status (Prague time)
+  const parts = Object.fromEntries(new Intl.DateTimeFormat('en-GB', { timeZone: 'Europe/Prague', weekday: 'short', hour: '2-digit', minute: '2-digit', hour12: false }).formatToParts(new Date()).map(p => [p.type, p.value]));
+  const day = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'].indexOf(parts.weekday);
+  const mins = +parts.hour % 24 * 60 + +parts.minute;
+  const H = { 0: null, 1: [9, 18], 2: [9, 18], 3: [9, 18], 4: [9, 19], 5: [9, 18], 6: [9, 13] };
+  const today = H[day], st = $('#status');
+  const isOpen = today && mins >= today[0] * 60 && mins < today[1] * 60;
+  st.classList.toggle('open', !!isOpen);
+  $('span', st).textContent = isOpen ? `Otevřeno do ${today[1]}:00` : (today && mins < today[0] * 60 ? `Otevíráme v ${today[0]}:00` : 'Teď zavřeno');
+  $(`#hours tr[data-d="${day}"]`)?.classList.add('today');
+
+  // hero console: featured products + oscilloscope
+  const feat = ['A700', 'N140', 'S500', 'A055'].map(id => P.find(p => p.id === id));
+  const dots = $('#featDots'); let fi = 0, ftimer;
+  dots.innerHTML = feat.map((_, i) => `<button aria-label="Produkt ${i + 1}"></button>`).join('');
+  const showFeat = i => {
+    fi = (i + feat.length) % feat.length; const p = feat[fi], icon = $('#featIcon');
+    icon.classList.add('swap');
+    setTimeout(() => {
+      $('use', icon).setAttribute('href', '#p-' + p.icon);
+      $('#featSku').textContent = 'VLT-' + p.id;
+      $('#featName').textContent = p.name;
+      $('#featSpec').innerHTML = ['Kategorie', 'Klíčové', 'Výdrž/parametr', 'Dostupnost'].map((k, j) => `<dt>${k}</dt><dd>${[CATS[p.cat], p.spec[0], p.spec[1], 'skladem · Pražská tř.'][j]}</dd>`).join('');
+      $('#featPrice').textContent = kc(p.price);
+      icon.classList.remove('swap');
+    }, reduce ? 0 : 300);
+    $('#featIdx').textContent = String(fi + 1).padStart(2, '0') + ' / ' + String(feat.length).padStart(2, '0');
+    $$('button', dots).forEach((b, j) => b.classList.toggle('on', j === fi));
+  };
+  const auto = () => { clearInterval(ftimer); if (!reduce) ftimer = setInterval(() => showFeat(fi + 1), 4200); };
+  $$('button', dots).forEach((b, j) => b.addEventListener('click', () => { showFeat(j); auto(); }));
+  showFeat(0); auto();
+
+  const cv = $('#scope'), cx = cv.getContext('2d');
+  const sizeCv = () => { const r = cv.getBoundingClientRect(), d = devicePixelRatio || 1; cv.width = r.width * d; cv.height = r.height * d; cx.setTransform(d, 0, 0, d, 0, 0); };
+  sizeCv(); addEventListener('resize', sizeCv);
+  let ph = 0;
+  const draw = () => {
+    const w = cv.clientWidth, h = cv.clientHeight;
+    cx.clearRect(0, 0, w, h);
+    cx.strokeStyle = 'rgba(237,239,234,.08)'; cx.lineWidth = 1;
+    for (let x = 0; x < w; x += 20) { cx.beginPath(); cx.moveTo(x, 0); cx.lineTo(x, h); cx.stroke(); }
+    cx.strokeStyle = '#D4FF3A'; cx.lineWidth = 1.6; cx.shadowColor = '#D4FF3A'; cx.shadowBlur = 8;
+    cx.beginPath();
+    for (let x = 0; x <= w; x += 2) {
+      const t = x / w * Math.PI * 6 + ph;
+      const y = h / 2 + Math.sin(t) * h * .22 * (1 + (fi % 2) * .4) + Math.sin(t * 3.1 + ph * 2) * h * .08;
+      x ? cx.lineTo(x, y) : cx.moveTo(x, y);
+    }
+    cx.stroke(); cx.shadowBlur = 0;
+    ph += .05; if (!reduce) requestAnimationFrame(draw);
+  };
+  draw();
+
+  // catalog
+  const grid = $('#grid'), chips = $('#chips');
+  let cat = 'all', q = '', sort = 'top';
+  const counts = P.reduce((a, p) => (a[p.cat] = (a[p.cat] || 0) + 1, a), {});
+  chips.innerHTML = [['all', 'Vše', P.length], ...Object.entries(CATS).map(([k, v]) => [k, v, counts[k]])]
+    .map(([k, v, n]) => `<button class="chip${k === 'all' ? ' on' : ''}" data-cat="${k}" role="tab">${v}<sup>${n}</sup></button>`).join('');
+  grid.innerHTML = P.map((p, i) => `
+    <article class="item rise" style="--d:${i % 4}" data-id="${p.id}">
+      <div class="item__img">${ico(p.icon)}<span class="item__sku mono">VLT-${p.id}</span>${p.flag ? `<span class="flag ${p.flag}">${p.flag === 'new' ? 'Novinka' : '−' + Math.round((1 - p.price / p.old) * 100) + ' %'}</span>` : ''}</div>
+      <div class="item__body">
+        <h3>${p.name}</h3>
+        <div class="item__spec">${p.spec.map(s => `<span>${s}</span>`).join('')}</div>
+        <div class="item__foot">
+          <div><div class="price">${p.old ? `<s>${kc(p.old)}</s>` : ''}<b>${kc(p.price)}</b></div>
+          <span class="stock${p.low ? ' low' : ''}"><i></i>${p.low ? 'Poslední 2 ks' : 'Skladem'}</span></div>
+          <button class="add" data-add="${p.id}" aria-label="Přidat ${p.name} do košíku"><svg><use href="#i-plus"/></svg></button>
+        </div>
+      </div>
+    </article>`).join('');
+  $$('.item', grid).forEach(watch);
+  const apply = () => {
+    const norm = s => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
+    const nq = norm(q.trim());
+    let shown = 0;
+    const order = [...P].sort((a, b) => sort === 'asc' ? a.price - b.price : sort === 'desc' ? b.price - a.price : 0);
+    order.forEach(p => {
+      const el = $(`.item[data-id="${p.id}"]`, grid);
+      const ok = (cat === 'all' || p.cat === cat) && (!nq || norm(p.name + ' ' + p.spec.join(' ') + ' ' + CATS[p.cat]).includes(nq));
+      el.classList.toggle('hide', !ok); grid.appendChild(el);
+      if (ok) { shown++; el.classList.add('in'); }
+    });
+    $('#empty').style.display = shown ? 'none' : 'block';
+  };
+  chips.addEventListener('click', e => { const b = e.target.closest('.chip'); if (!b) return; cat = b.dataset.cat; $$('.chip', chips).forEach(c => c.classList.toggle('on', c === b)); apply(); });
+  $('#q').addEventListener('input', e => { q = e.target.value; apply(); });
+  $('#sort').addEventListener('change', e => { sort = e.target.value; apply(); });
+
+  // cart
+  const cart = new Map();
+  const body = document.body, drawer = $('#drawer');
+  const openCart = v => { body.classList.toggle('cart-open', v); drawer.setAttribute('aria-hidden', !v); if (v) $('#closeCart').focus(); };
+  const renderCart = () => {
+    let sum = 0, n = 0;
+    $('#lines').innerHTML = cart.size ? [...cart].map(([id, qn]) => {
+      const p = P.find(x => x.id === id); sum += p.price * qn; n += qn;
+      return `<li>${ico(p.icon)}<div><b>${p.name}</b><span>${kc(p.price)}</span></div>
+        <div class="qty"><button data-q="-1" data-id="${id}" aria-label="Méně">−</button><output>${qn}</output><button data-q="1" data-id="${id}" aria-label="Více">+</button></div></li>`;
+    }).join('') : '<li class="none">Košík je prázdný. Mrkněte do katalogu.</li>';
+    $('#total').textContent = kc(sum);
+    $('#cartCount').textContent = n; $('#mcount').textContent = n;
+    $('#reserve').disabled = !n;
+    const cb = $('#cartBtn'); cb.classList.remove('bump'); void cb.offsetWidth; cb.classList.add('bump');
+  };
+  grid.addEventListener('click', e => {
+    const b = e.target.closest('[data-add]'); if (!b) return;
+    const id = b.dataset.add; cart.set(id, (cart.get(id) || 0) + 1); renderCart();
+    $('#doneMsg').classList.remove('show');
+    b.classList.add('ok'); $('use', b).setAttribute('href', '#i-check');
+    setTimeout(() => { b.classList.remove('ok'); $('use', b).setAttribute('href', '#i-plus'); }, 1100);
+  });
+  $('#lines').addEventListener('click', e => {
+    const b = e.target.closest('[data-q]'); if (!b) return;
+    const id = b.dataset.id, v = (cart.get(id) || 0) + +b.dataset.q;
+    v > 0 ? cart.set(id, v) : cart.delete(id); renderCart();
+  });
+  $('#cartBtn').addEventListener('click', () => openCart(true));
+  $('#mcart').addEventListener('click', () => openCart(true));
+  $('#closeCart').addEventListener('click', () => openCart(false));
+  $('#scrim').addEventListener('click', () => openCart(false));
+  addEventListener('keydown', e => { if (e.key === 'Escape') openCart(false); });
+  $('#reserve').addEventListener('click', () => {
+    const code = 'R-' + Math.floor(1000 + Math.random() * 9000);
+    const m = $('#doneMsg'); m.textContent = `Ukázka: rezervace ${code} by teď odešla na prodejnu. Vyzvednutí dnes do 2 hodin.`; m.classList.add('show');
+  });
+  renderCart();
+
+  // repair tracker
+  const tl = $$('#timeline li');
+  const track = code => {
+    const c = code.trim().toUpperCase();
+    const t = $('#ticket');
+    if (!/^VLT-?\d{3,5}$/.test(c)) { t.innerHTML = 'Číslo má tvar <b>VLT-1234</b>. Zkuste to znovu.'; t.classList.add('show'); tl.forEach(li => li.className = ''); return; }
+    const num = +c.replace(/\D/g, ''), stage = num % 4;
+    const devices = ['telefon, výměna displeje', 'notebook, čištění', 'tablet, baterie', 'hodinky, baterie', 'telefon, nabíjecí konektor'];
+    const dates = ['po 9:12', 'po 14:40', 'út 10:05', 'út 16:30'];
+    t.innerHTML = `Zakázka <b>${c.includes('-') ? c : 'VLT-' + num}</b> · ${devices[num % devices.length]}`;
+    t.classList.add('show');
+    tl.forEach((li, i) => {
+      li.className = '';
+      $('time', li).textContent = '';
+      setTimeout(() => {
+        li.className = i < stage ? 'done' : i === stage ? (stage === 3 ? 'done' : 'now') : '';
+        $('time', li).textContent = i <= stage ? dates[i] : '';
+      }, reduce ? 0 : 180 * i);
+    });
+  };
+  $('#trackForm').addEventListener('submit', e => { e.preventDefault(); track($('#trackIn').value); });
+  track('VLT-2048');
+
+  // trade-in calculator
+  const base = { phone: 7000, laptop: 12000, tablet: 5200, watch: 2600 };
+  const meter = $('#meter'); meter.innerHTML = '<i></i>'.repeat(10);
+  let shown = 0, anim;
+  const ageTxt = a => a === 0 ? 'méně než rok' : a === 1 ? '1 rok' : a < 5 ? `${a} roky` : a === 6 ? '6 a více let' : `${a} let`;
+  const calc = () => {
+    const f = $('#tradeForm'), dev = f.dev.value, age = +$('#age').value, cond = +f.cond.value;
+    $('#ageOut').textContent = ageTxt(age);
+    const v = Math.max(100, Math.round(base[dev] * Math.pow(.72, age) * cond / 50) * 50);
+    const k = Math.min(10, Math.max(1, Math.round(v / base[dev] * 10)));
+    $$('i', meter).forEach((el, j) => el.classList.toggle('on', j < k));
+    cancelAnimationFrame(anim);
+    const from = shown, t0 = performance.now();
+    const step = t => { const p = reduce ? 1 : Math.min(1, (t - t0) / 500); shown = Math.round(from + (v - from) * p); $('#tradeVal').textContent = shown.toLocaleString('cs-CZ').replace(/ /g, ' '); if (p < 1) anim = requestAnimationFrame(step); };
+    anim = requestAnimationFrame(step);
+  };
+  $('#tradeForm').addEventListener('input', calc); $('#tradeForm').addEventListener('change', calc);
+  calc();
+})();
+</script>
+</body>
+</html>
