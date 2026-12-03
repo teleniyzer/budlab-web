@@ -243,6 +243,8 @@ img { display: block; max-width: 100%; }
 .project__body { padding: 22px 24px 26px; }
 .project__body .mono { color: var(--green); font-size: .7rem; }
 .project__body h3 { font-size: 1.15rem; margin: 6px 0; }
+.project__tasks { list-style: none; padding: 0; margin: 14px 0 0; display: flex; flex-wrap: wrap; gap: 6px; }
+.project__tasks li { padding: 4px 10px; border-radius: 999px; background: var(--moss); color: var(--green-d); font-size: .78rem; font-weight: 600; line-height: 1.3; }
 .project__body p { color: var(--ink-2); font-size: .95rem; }
 .project--empty { border: 2px dashed rgba(22,118,90,.35); background: transparent; justify-content: center; align-items: center; text-align: center; padding: 40px 24px; min-height: 320px; gap: 10px; }
 .project--empty .plus {
