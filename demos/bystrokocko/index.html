@@ -3,9 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Bystrokočko — kočičí kavárna České Budějovice</title>
+<title>Koncept webu: Bystrokočko (neoficiální ukázka Budlab)</title>
 <meta name="description" content="Bystrokočko, první jihočeská kočičí kavárna od roku 2017. Výborná káva, domácí zákusky a devět kočičích mazlíčků. Otakarova 45, České Budějovice.">
 <meta name="theme-color" content="#3B2A22">
+<meta name="robots" content="noindex, nofollow">
 <meta property="og:title" content="Bystrokočko — první jihočeská kočičí kavárna">
 <meta property="og:description" content="Káva, zákusky a kočky na pomazlení. Otakarova 45, České Budějovice.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%90%BE%3C/text%3E%3C/svg%3E">
@@ -14,13 +15,14 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700;9..144,800&family=DM+Sans:wght@400;500;700&display=swap">
 <style>
 :root{
+  --bh:40px;
   --cream:#FBF3E6; --cream2:#F4E6D0; --coffee:#3B2A22; --coffee2:#6B5143; --rose:#E98A8A; --rose2:#F7C9C2;
   --terra:#D9693E; --sage:#9DB49A; --white:#FFFDF9; --line:rgba(59,42,34,.12);
   --head:"Fraunces",Georgia,serif; --body:"DM Sans",system-ui,sans-serif;
   --ease:cubic-bezier(.2,.8,.2,1); --r:24px; --shadow:0 20px 50px -20px rgba(59,42,34,.35);
 }
 *{box-sizing:border-box;margin:0}
-html{scroll-behavior:smooth}
+html{scroll-behavior:smooth;scroll-padding-top:calc(var(--bh) + 76px)}
 body{font:400 17px/1.6 var(--body);color:var(--coffee);background:var(--cream);overflow-x:hidden}
 img,svg{display:block;max-width:100%}
 a{color:inherit}
@@ -34,7 +36,11 @@ h1,h2,h3{font-family:var(--head);font-weight:700;line-height:1.05;letter-spacing
 .btn .paw{width:18px;height:18px}
 
 /* nav */
-.nav{position:fixed;inset:0 0 auto;z-index:50;transition:background .3s,box-shadow .3s}
+.demo-bar{position:fixed;inset:0 0 auto;z-index:80;min-height:var(--bh);display:flex;align-items:center;justify-content:center;gap:8px 14px;flex-wrap:wrap;padding:6px 16px;background:#13201B;color:#F4F7F3;font-size:.82rem;line-height:1.35;text-align:center}
+.demo-bar b{color:#F2C14E}
+.db-short{display:none}
+.demo-bar a{color:#F4F7F3;font-weight:700;white-space:nowrap}
+.nav{position:fixed;inset:var(--bh) 0 auto;z-index:50;transition:background .3s,box-shadow .3s}
 .nav.scrolled{background:rgba(251,243,230,.92);backdrop-filter:blur(10px);box-shadow:0 1px 0 var(--line)}
 .nav__in{display:flex;align-items:center;justify-content:space-between;height:76px}
 .logo{display:flex;align-items:center;gap:10px;text-decoration:none;font:800 1.35rem var(--head)}
@@ -49,7 +55,7 @@ h1,h2,h3{font-family:var(--head);font-weight:700;line-height:1.05;letter-spacing
 @keyframes ping{to{box-shadow:0 0 0 10px rgba(63,166,107,0)}}
 
 /* hero */
-.hero{position:relative;min-height:100svh;display:grid;align-items:center;padding:110px 0 70px;overflow:hidden}
+.hero{position:relative;min-height:100svh;display:grid;align-items:center;padding:calc(110px + var(--bh)) 0 70px;overflow:hidden}
 .hero__in{display:grid;grid-template-columns:1.05fr .95fr;gap:40px;align-items:center}
 .hero h1{font-size:clamp(2.8rem,7vw,5.6rem);font-weight:800;margin:18px 0 22px}
 .hero h1 em{font-style:italic;color:var(--terra);font-weight:500}
@@ -188,7 +194,7 @@ h1,h2,h3{font-family:var(--head);font-weight:700;line-height:1.05;letter-spacing
 .pawprint{position:fixed;width:22px;height:22px;pointer-events:none;z-index:60;color:var(--terra);opacity:.0;animation:pawfade 1.4s ease-out forwards}
 @keyframes pawfade{0%{opacity:.55;transform:var(--t) scale(.6)}30%{transform:var(--t) scale(1)}100%{opacity:0;transform:var(--t) scale(1)}}
 .callbar{display:none}
-.progress{position:fixed;top:0;left:0;height:4px;background:var(--terra);z-index:70;width:0}
+.progress{position:fixed;top:var(--bh);left:0;height:4px;background:var(--terra);z-index:70;width:0}
 
 @media (max-width:960px){
   .hero__in,.about,.visit{grid-template-columns:1fr}
@@ -198,6 +204,9 @@ h1,h2,h3{font-family:var(--head);font-weight:700;line-height:1.05;letter-spacing
   .rules{grid-template-columns:1fr 1fr}
 }
 @media (max-width:640px){
+  :root{--bh:56px}
+  .demo-bar{font-size:.78rem}
+  .db-long{display:none}.db-short{display:inline}
   body{font-size:16px}
   .nav__links,.nav .status{display:none}
   .section{padding:84px 0}
@@ -214,6 +223,11 @@ h1,h2,h3{font-family:var(--head);font-weight:700;line-height:1.05;letter-spacing
 </style>
 </head>
 <body>
+<div class="demo-bar" role="note">
+  <span class="db-short"><b>Neoficiální ukázka</b> studia Budlab, ne web kavárny.</span>
+  <span class="db-long"><b>Neoficiální ukázka.</b> Koncept webu od studia Budlab do portfolia. Není to oficiální web kavárny Bystrokočko ani reklama, kavárna ho neobjednala.</span>
+  <a href="../../">Budlab →</a>
+</div>
 <div class="progress"></div>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -420,7 +434,7 @@ h1,h2,h3{font-family:var(--head);font-weight:700;line-height:1.05;letter-spacing
       <span>© Bystrokočko · Kočičí kavárna · České Budějovice</span>
       <span>Otakarova 1364/45 · +420 730 625 668</span>
     </div>
-    <p class="demo">Ukázkový návrh webu od studia <a href="../../">Budlab</a>. Jména koček, fotky a ceny jsou ilustrační a doplníme je podle skutečnosti.</p>
+    <p class="demo">Neoficiální koncept webu od studia <a href="../../">Budlab</a>, vytvořený jako ukázka do portfolia. Nejde o oficiální web kavárny Bystrokočko ani o reklamu. Veřejné údaje (adresa, otevírací doba, kontakt) pochází z Firmy.cz a budejce.cz; jména koček a ceny jsou smyšlené. Pokud jste majitel/ka a přejete si ukázku upravit nebo odstranit, napište na <a href="mailto:budlab.studio@gmail.com">budlab.studio@gmail.com</a>.</p>
   </div>
 </footer>
 
