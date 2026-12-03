@@ -78,7 +78,7 @@ h2 em,h1 em{font-style:italic;color:var(--gold2)}
 .hero__in{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:40px;align-items:end}
 .hero .eyebrow{margin-bottom:28px}
 .hero h1{font-size:clamp(2.9rem,7.2vw,6.4rem);margin-bottom:28px}
-.hero h1 span{display:block;overflow:hidden}
+.hero h1 span{display:block;overflow:hidden;padding-top:.14em;margin-top:-.14em}
 .hero h1 span>i{display:block;font-style:inherit;transform:translateY(105%);animation:rise 1.3s var(--ease) forwards}
 .hero h1 span:nth-child(2)>i{animation-delay:.12s}
 .hero h1 span:nth-child(3)>i{animation-delay:.24s}
@@ -291,7 +291,7 @@ section{position:relative}
   .db-long{display:none}.db-short{display:inline}
   .logo b{font-size:1.4rem}
   .hero{min-height:92svh;padding-bottom:56px}
-  .hero::before{background:linear-gradient(0deg,var(--ink) 10%,rgba(11,20,25,.7) 55%,rgba(11,20,25,.35))}
+  .hero::before{background:linear-gradient(0deg,var(--ink) 4%,rgba(11,20,25,.62) 50%,rgba(11,20,25,.15))}
   .hero__in{grid-template-columns:1fr}
   .rating{display:flex;align-items:center;gap:16px;padding:16px 18px;text-align:left;justify-self:start}
   .rating strong{font-size:2.4rem;margin:0}
@@ -301,6 +301,7 @@ section{position:relative}
   .ticker span{font-size:1.2rem;padding:0 20px}
   .panel{grid-template-columns:1fr}
   .tabs{gap:4px 20px;justify-content:flex-start;overflow-x:auto;flex-wrap:nowrap;margin-inline:-16px;padding-inline:16px}
+  .tabs{scrollbar-width:none}.tabs::-webkit-scrollbar{display:none}
   .tab{white-space:nowrap}
   .gallery{grid-template-columns:1fr 1fr;grid-template-rows:260px 180px 180px}
   .gallery figure:first-child{grid-column:span 2;grid-row:auto}
