@@ -138,13 +138,65 @@
     .then(d => render(d.projects || []))
     .catch(() => render([]));
 
-  // contact form -> prefilled e-mail (no backend needed)
+  // contact form -> FormSubmit (sends to budlab.studio@gmail.com, no backend needed)
   const form = $('#contact-form');
-  form?.addEventListener('submit', e => {
-    e.preventDefault();
-    const f = new FormData(form);
-    const subject = `Poptávka webu — ${f.get('name')}`;
-    const body = `Jméno / firma: ${f.get('name')}\nKontakt: ${f.get('reach')}\n\n${f.get('msg') || ''}`;
-    location.href = `mailto:budlab.studio@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
-  });
+  if (form) {
+    const TO = 'budlab.studio@gmail.com';
+    const note = $('.form__note', form);
+    const btn = $('button[type="submit"]', form);
+    const label = $('.btn__label', btn);
+    const noteDefault = note.textContent;
+    const shownAt = Date.now();
+    const fields = $$('input[required]', form);
+    const okContact = v => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v) || v.replace(/\D/g, '').length >= 9;
+    const setNote = (text, state) => { note.innerHTML = text; note.dataset.state = state || ''; };
+    const mailto = () => {
+      const f = new FormData(form);
+      const body = `Jméno / firma: ${f.get('Jméno / firma')}\nKontakt: ${f.get('Kontakt')}\n\n${f.get('Zpráva') || ''}`;
+      return `mailto:${TO}?subject=${encodeURIComponent('Poptávka webu — ' + f.get('Jméno / firma'))}&body=${encodeURIComponent(body)}`;
+    };
+    fields.forEach(i => i.addEventListener('input', () => i.classList.remove('bad')));
+    form.addEventListener('submit', async e => {
+      e.preventDefault();
+      if (form.classList.contains('sending')) return;
+      const name = form.elements['Jméno / firma'], reach = form.elements['Kontakt'];
+      name.value = name.value.trim(); reach.value = reach.value.trim();
+      const bad = [];
+      if (!name.value) bad.push(name);
+      if (!okContact(reach.value)) bad.push(reach);
+      fields.forEach(i => i.classList.toggle('bad', bad.includes(i)));
+      if (bad.length) {
+        setNote(bad.includes(reach) && reach.value ? 'Zadejte platný e-mail nebo telefon.' : 'Vyplňte prosím jméno a kontakt.', 'error');
+        bad[0].focus();
+        return;
+      }
+      // spam: honeypot filled or sent faster than a human could type -> pretend success
+      if (form.elements._honey.value || Date.now() - shownAt < 3000) { form.classList.add('sent'); setNote('Děkuji, zpráva odešla.', 'ok'); return; }
+
+      const data = {};
+      new FormData(form).forEach((v, k) => { if (k !== '_next') data[k] = v; });
+      if (/@/.test(reach.value)) data._replyto = reach.value;
+      form.classList.add('sending'); btn.disabled = true; label.textContent = 'Odesílám…';
+      setNote(noteDefault, '');
+      try {
+        const r = await fetch(`https://formsubmit.co/ajax/${TO}`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+          body: JSON.stringify(data)
+        });
+        const res = await r.json().catch(() => ({}));
+        if (!r.ok || String(res.success) !== 'true') throw new Error(res.message || r.status);
+        form.reset();
+        form.classList.add('sent');
+        label.textContent = 'Odesláno';
+        setNote('Děkuji! Zpráva dorazila, ozvu se do 24 hodin. <b>— Kyryl</b>', 'ok');
+      } catch (err) {
+        label.textContent = 'Zkusit znovu';
+        btn.disabled = false;
+        setNote(`Zprávu se nepodařilo odeslat. Zkuste to znovu, nebo napište přímo na <a href="${mailto()}">${TO}</a>.`, 'error');
+      } finally {
+        form.classList.remove('sending');
+      }
+    });
+  }
 })();

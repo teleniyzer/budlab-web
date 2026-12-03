@@ -284,6 +284,16 @@ img { display: block; max-width: 100%; }
 .form input:focus, .form textarea:focus { outline: none; border-color: var(--sun); box-shadow: 0 0 0 4px rgba(242,193,78,.25); }
 .form .btn { justify-self: start; }
 .form__note { font-size: .8rem; color: #A6CDBD; }
+.form__note a { color: var(--sun); font-weight: 700; }
+.form__note[data-state="error"] { color: #FFB4A2; }
+.form__note[data-state="ok"] { color: var(--sun); font-size: .95rem; animation: rise .5s var(--ease) both; }
+.form__trap { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+.form input.bad, .form textarea.bad { border-color: #FF8A73; box-shadow: 0 0 0 4px rgba(255,138,115,.22); }
+.form .btn:disabled { opacity: .7; cursor: progress; }
+.form.sending .arrow { animation: nudge .7s ease-in-out infinite; }
+@keyframes nudge { 50% { transform: translateX(6px); } }
+.form.sent .btn { background: var(--moss); border-color: var(--moss); color: var(--green); pointer-events: none; }
+.form.sent .arrow { display: none; }
 
 /* footer */
 .footer { padding: 40px 0 48px; }

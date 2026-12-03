@@ -196,12 +196,18 @@
               <li>Kyryl · České Budějovice</li>
             </ul>
           </div>
-          <form class="form" id="contact-form">
-            <label>Jméno nebo firma<input name="name" required autocomplete="organization"></label>
-            <label>E-mail nebo telefon<input name="reach" required autocomplete="email"></label>
-            <label>Co potřebujete?<textarea name="msg" rows="4" placeholder="Např. web pro kavárnu s menu a mapou"></textarea></label>
-            <button class="btn btn--sun magnet" type="submit">Odeslat <span class="arrow">→</span></button>
-            <p class="form__note">Otevře se váš e-mail s předvyplněnou zprávou.</p>
+          <form class="form" id="contact-form" action="https://formsubmit.co/budlab.studio@gmail.com" method="POST" novalidate>
+            <input type="hidden" name="_subject" value="Nová poptávka z webu Budlab">
+            <input type="hidden" name="_template" value="table">
+            <input type="hidden" name="_next" value="https://teleniyzer.github.io/budlab-web/#kontakt">
+            <div class="form__trap" aria-hidden="true">
+              <label>Nevyplňujte<input type="text" name="_honey" tabindex="-1" autocomplete="off"></label>
+            </div>
+            <label>Jméno nebo firma<input name="Jméno / firma" required maxlength="120" autocomplete="organization"></label>
+            <label>E-mail nebo telefon<input name="Kontakt" required maxlength="120" autocomplete="email"></label>
+            <label>Co potřebujete?<textarea name="Zpráva" rows="4" maxlength="3000" placeholder="Např. web pro kavárnu s menu a mapou"></textarea></label>
+            <button class="btn btn--sun magnet" type="submit"><span class="btn__label">Odeslat</span> <span class="arrow">→</span></button>
+            <p class="form__note" role="status" aria-live="polite">Odpovím do 24 hodin. Vaše údaje použiji jen k odpovědi.</p>
           </form>
         </div>
       </div>
