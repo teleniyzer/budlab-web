@@ -92,6 +92,52 @@
       "testimonial": null
     },
     {
+      "id": "ostrea",
+      "draft": false,
+      "concept": true,
+      "fictional": true,
+      "client": "Ostrea",
+      "type": "multipage",
+      "title": {
+        "cs": "Web pro restauraci mořských plodů",
+        "en": "Seafood restaurant website"
+      },
+      "summary": {
+        "cs": "Fiktivní pětihvězdičková restaurace v Českých Budějovicích. Elegantní tmavý design se zlatem a velkou fotografií.",
+        "en": "Fictional five-star seafood restaurant in České Budějovice. Elegant dark design with gold accents and big photography."
+      },
+      "tasks": {
+        "cs": [
+          "Menu se záložkami",
+          "Degustace s párováním vín",
+          "Online rezervace stolu",
+          "Denní úlovek a otevírací doba"
+        ],
+        "en": [
+          "Tabbed menu",
+          "Tasting menu with wine pairing",
+          "Online table booking",
+          "Daily catch and opening hours"
+        ]
+      },
+      "services": [
+        "design",
+        "multipage",
+        "mobile",
+        "seo"
+      ],
+      "stack": [
+        "HTML",
+        "CSS",
+        "JavaScript"
+      ],
+      "image": "assets/images/ostrea.jpg",
+      "url": "demos/ostrea/",
+      "year": 2026,
+      "priceCZK": null,
+      "testimonial": null
+    },
+    {
       "id": "example-kavarna",
       "draft": true,
       "client": "Kavárna (příklad)",
