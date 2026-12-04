@@ -1,0 +1,776 @@
+<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Koncept webu: Ostrea (fiktivní restaurace, ukázka Budlab)</title>
+<meta name="description" content="Ostrea, fiktivní restaurace mořských plodů v Českých Budějovicích. Koncept webu od studia Budlab: elegantní menu, degustace s párováním vín a online rezervace stolu.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#0B1419">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230B1419'/%3E%3Cpath d='M16 6c-6 0-10 5-10 11 0 4 3 8 10 9 7-1 10-5 10-9 0-6-4-11-10-11z' fill='none' stroke='%23C8A96A' stroke-width='1.6'/%3E%3Ccircle cx='16' cy='18' r='2.6' fill='%23EFE7DA'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://images.unsplash.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;1,6..96,400;1,6..96,500&family=Jost:wght@300;400;500&display=swap">
+<style>
+:root{
+  --bh:34px; --nh:76px;
+  --ink:#0B1419; --deep:#0F1C23; --sea:#13252E; --line:rgba(239,231,218,.12); --line2:rgba(239,231,218,.22);
+  --pearl:#EFE7DA; --mist:#A9B3B3; --gold:#C8A96A; --gold2:#E3CC98; --coral:#C9826B;
+  --paper:#F5F0E7; --paper2:#EAE2D3; --inkt:#1A2328;
+  --serif:"Bodoni Moda",Didot,Georgia,serif; --sans:"Jost",system-ui,sans-serif;
+  --ease:cubic-bezier(.2,.7,.1,1);
+}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;scroll-padding-top:calc(var(--bh) + var(--nh));overflow-x:clip}
+body{font:400 17px/1.7 var(--sans);color:var(--pearl);background:var(--ink);overflow-x:clip;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+a{color:inherit}
+button,input,select,textarea{font:inherit;color:inherit}
+::selection{background:var(--gold);color:var(--ink)}
+:focus-visible{outline:1px solid var(--gold);outline-offset:4px}
+.wrap{width:min(1200px,100% - 32px);margin-inline:auto}
+.eyebrow{font:500 .72rem/1 var(--sans);letter-spacing:.32em;text-transform:uppercase;color:var(--gold)}
+.eyebrow.center{display:flex;align-items:center;justify-content:center;gap:16px}
+.eyebrow.center::before,.eyebrow.center::after{content:"";width:40px;height:1px;background:currentColor;opacity:.6}
+h1,h2,h3{font-family:var(--serif);font-weight:400;line-height:1.05;letter-spacing:-.015em}
+h2{font-size:clamp(2.2rem,4.4vw,3.7rem)}
+h2 em,h1 em{font-style:italic;color:var(--gold2)}
+.lead{font-size:1.08rem;color:var(--mist);max-width:56ch}
+.btn{display:inline-flex;align-items:center;gap:14px;padding:17px 30px;border:1px solid var(--gold);background:var(--gold);color:var(--ink);font:500 .74rem var(--sans);letter-spacing:.24em;text-transform:uppercase;text-decoration:none;cursor:pointer;transition:background .4s,color .4s,border-color .4s}
+.btn:hover{background:transparent;color:var(--gold2)}
+.btn--ghost{background:transparent;color:var(--pearl);border-color:var(--line2)}
+.btn--ghost:hover{border-color:var(--gold);color:var(--gold2)}
+.stars{display:inline-flex;gap:3px;color:var(--gold)}
+.stars svg{width:15px;height:15px}
+
+/* demo bar */
+.demo-bar{position:fixed;inset:0 0 auto;z-index:90;min-height:var(--bh);display:flex;align-items:center;justify-content:center;gap:6px 14px;flex-wrap:wrap;padding:6px 16px;background:var(--gold);color:var(--ink);font:400 .78rem/1.35 var(--sans);letter-spacing:.02em;text-align:center}
+.demo-bar b{font-weight:500}
+.demo-bar a{font-weight:500;white-space:nowrap}
+.db-short{display:none}
+
+/* nav */
+.nav{position:fixed;inset:var(--bh) 0 auto;z-index:60;transition:background .5s,border-color .5s;border-bottom:1px solid transparent}
+.nav.solid{background:rgba(11,20,25,.9);backdrop-filter:blur(14px);border-color:var(--line)}
+.nav__in{height:var(--nh);display:flex;align-items:center;gap:32px}
+.logo{display:flex;align-items:center;gap:12px;text-decoration:none}
+.logo svg{width:30px;height:30px;color:var(--gold)}
+.logo b{font:400 1.45rem/1 var(--serif);letter-spacing:.3em;text-transform:uppercase}
+.nav__links{display:flex;gap:30px;margin-left:auto}
+.nav__links a{font:400 .74rem var(--sans);letter-spacing:.22em;text-transform:uppercase;text-decoration:none;color:var(--mist);transition:color .3s;position:relative}
+.nav__links a::after{content:"";position:absolute;left:0;right:0;bottom:-6px;height:1px;background:var(--gold);transform:scaleX(0);transition:transform .4s var(--ease)}
+.nav__links a:hover{color:var(--pearl)}
+.nav__links a:hover::after{transform:none}
+.nav .btn{padding:12px 20px}
+.burger{display:none;background:none;border:0;width:40px;height:40px;cursor:pointer;margin-left:auto;position:relative}
+.burger i{position:absolute;left:8px;right:8px;height:1px;background:var(--pearl);transition:transform .35s}
+.burger i:first-child{top:15px}.burger i:last-child{top:24px}
+.nav.open .burger i:first-child{transform:translateY(4.5px) rotate(45deg)}
+.nav.open .burger i:last-child{transform:translateY(-4.5px) rotate(-45deg)}
+
+/* hero */
+.hero{position:relative;min-height:100svh;display:grid;align-items:end;padding:calc(var(--bh) + var(--nh) + 40px) 0 72px;overflow:hidden}
+.hero__img{position:absolute;inset:0;z-index:-2}
+.hero__img img{width:100%;height:100%;object-fit:cover;object-position:62% 50%;transform:scale(1.08);animation:drift 18s var(--ease) forwards}
+@keyframes drift{to{transform:scale(1)}}
+.hero::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(11,20,25,.96) 0%,rgba(11,20,25,.75) 38%,rgba(11,20,25,.1) 75%),linear-gradient(0deg,var(--ink) 0%,transparent 35%)}
+.hero__in{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:40px;align-items:end}
+.hero .eyebrow{margin-bottom:28px}
+.hero h1{font-size:clamp(2.9rem,7.2vw,6.4rem);margin-bottom:28px}
+.hero h1 span{display:block;overflow:hidden;padding-top:.14em;margin-top:-.14em}
+.hero h1 span>i{display:block;font-style:inherit;transform:translateY(105%);animation:rise 1.3s var(--ease) forwards}
+.hero h1 span:nth-child(2)>i{animation-delay:.12s}
+.hero h1 span:nth-child(3)>i{animation-delay:.24s}
+@keyframes rise{to{transform:none}}
+.hero .lead{margin-bottom:40px;opacity:0;animation:fade 1.2s .6s forwards}
+.hero__cta{display:flex;flex-wrap:wrap;gap:14px;opacity:0;animation:fade 1.2s .8s forwards}
+@keyframes fade{to{opacity:1}}
+.rating{border:1px solid var(--line2);padding:26px 30px;text-align:center;background:rgba(11,20,25,.55);backdrop-filter:blur(10px);opacity:0;animation:fade 1.2s 1s forwards}
+.rating strong{display:block;font:400 3.4rem/1 var(--serif);margin:10px 0 6px}
+.rating small{display:block;font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;color:var(--mist)}
+.rating .stars svg{width:17px;height:17px}
+.scroll-cue{position:absolute;left:50%;bottom:22px;width:1px;height:44px;background:var(--line2);overflow:hidden}
+.scroll-cue::after{content:"";position:absolute;inset:0;background:var(--gold);animation:cue 2.4s var(--ease) infinite}
+@keyframes cue{from{transform:translateY(-100%)}to{transform:translateY(100%)}}
+
+/* catch ticker */
+.catch{border-block:1px solid var(--line);background:var(--deep);overflow:hidden}
+.catch__in{display:flex;align-items:center}
+.catch__label{flex:none;padding:20px 26px 20px 0;margin-right:4px;border-right:1px solid var(--line);font:500 .7rem var(--sans);letter-spacing:.28em;text-transform:uppercase;color:var(--gold);white-space:nowrap}
+.catch__label small{display:block;color:var(--mist);letter-spacing:.14em;margin-top:6px;font-weight:400}
+.ticker{overflow:hidden;mask:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);-webkit-mask:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
+.ticker__track{display:flex;width:max-content;animation:tick 40s linear infinite}
+.ticker:hover .ticker__track{animation-play-state:paused}
+.ticker span{padding:0 30px;font:italic 400 1.25rem var(--serif);white-space:nowrap;color:var(--pearl)}
+.ticker span::after{content:"✦";font:normal .7rem var(--sans);color:var(--gold);margin-left:60px;vertical-align:middle}
+@keyframes tick{to{transform:translateX(-50%)}}
+
+/* sections */
+section{position:relative}
+.pad{padding:clamp(88px,12vw,160px) 0}
+
+/* story */
+.story__grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(40px,7vw,110px);align-items:center}
+.story__media{position:relative}
+.story__media .a{aspect-ratio:4/5;object-fit:cover;width:86%}
+.story__media .b{position:absolute;right:0;bottom:-48px;width:46%;aspect-ratio:1;object-fit:cover;border:10px solid var(--ink)}
+.story h2{margin:22px 0 28px}
+.story p+p{margin-top:18px}
+.facts{display:grid;grid-template-columns:repeat(3,1fr);margin-top:48px;border-top:1px solid var(--line)}
+.facts div{padding:24px 16px 0 0}
+.facts b{display:block;font:400 2.8rem/1 var(--serif);color:var(--gold2)}
+.facts span{font-size:.74rem;letter-spacing:.16em;text-transform:uppercase;color:var(--mist)}
+
+/* menu (light) */
+.menu{background:var(--paper);color:var(--inkt)}
+.menu .lead{color:#5A6468}
+.menu__head{text-align:center;margin-bottom:56px}
+.menu__head h2{margin:20px 0 16px}
+.menu__head .eyebrow{color:#9A7B3E}
+.tabs{display:flex;justify-content:center;flex-wrap:wrap;gap:6px 34px;margin-bottom:56px;border-bottom:1px solid #D8CFBF}
+.tab{background:none;border:0;padding:14px 2px;cursor:pointer;font:400 .76rem var(--sans);letter-spacing:.24em;text-transform:uppercase;color:#7A8286;position:relative}
+.tab::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:2px;background:#9A7B3E;transform:scaleX(0);transition:transform .45s var(--ease)}
+.tab[aria-selected=true]{color:var(--inkt)}
+.tab[aria-selected=true]::after{transform:none}
+.panel{display:grid;grid-template-columns:1fr 1fr;gap:6px 72px;max-width:1040px;margin-inline:auto}
+.panel[hidden]{display:none}
+.panel.show .dish{animation:dishIn .7s var(--ease) both}
+@keyframes dishIn{from{opacity:0;transform:translateY(14px)}}
+.dish{padding:22px 0;border-bottom:1px solid #E1D8C8}
+.dish__top{display:flex;align-items:baseline;gap:12px}
+.dish h3{font:400 1.3rem/1.25 var(--serif)}
+.dish__top i{flex:1;border-bottom:1px dotted #B9AE9B;transform:translateY(-6px)}
+.dish__price{font:400 1.1rem var(--serif);color:#8A6B2E;white-space:nowrap}
+.dish p{font-size:.92rem;color:#69726F;margin-top:4px}
+.tag{display:inline-block;margin-left:8px;padding:2px 8px;border:1px solid #C9B48A;font:500 .6rem var(--sans);letter-spacing:.16em;text-transform:uppercase;color:#8A6B2E;vertical-align:middle;transform:translateY(-3px)}
+.menu__note{text-align:center;margin-top:44px;font-size:.82rem;color:#7A8286}
+
+/* tasting */
+.tasting{background:var(--deep);overflow:hidden}
+.tasting__grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:clamp(40px,7vw,100px);align-items:start}
+.tasting h2{margin:22px 0 26px}
+.tasting__img{margin-top:44px;aspect-ratio:4/3;object-fit:cover;width:100%}
+.courses{list-style:none;padding:0;counter-reset:c;border-left:1px solid var(--line2);margin-left:10px}
+.course{position:relative;padding:0 0 30px 44px;counter-increment:c}
+.course::before{content:counter(c,upper-roman);position:absolute;left:-17px;top:-2px;width:34px;height:34px;display:grid;place-items:center;background:var(--deep);border:1px solid var(--gold);border-radius:50%;font:500 .82rem var(--serif);color:var(--gold2)}
+.course h3{font:400 1.4rem/1.2 var(--serif)}
+.course p{font-size:.92rem;color:var(--mist)}
+.course .wine{display:block;max-height:0;overflow:hidden;opacity:0;font:italic 400 1.02rem var(--serif);color:var(--gold2);transition:max-height .6s var(--ease),opacity .5s,margin .5s}
+.pairing-on .course .wine{max-height:40px;opacity:1;margin-top:6px}
+.price-box{margin-top:16px;padding:30px;border:1px solid var(--line2);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:20px}
+.price-box strong{font:400 2.8rem/1 var(--serif)}
+.price-box small{display:block;font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;color:var(--mist);margin-bottom:8px}
+.switch{display:flex;align-items:center;gap:14px;cursor:pointer;font-size:.88rem;user-select:none}
+.switch input{position:absolute;opacity:0}
+.switch i{width:50px;height:26px;border:1px solid var(--gold);border-radius:20px;position:relative;transition:background .4s}
+.switch i::after{content:"";position:absolute;top:3px;left:3px;width:18px;height:18px;border-radius:50%;background:var(--gold);transition:transform .4s var(--ease),background .4s}
+.switch input:checked+i{background:var(--gold)}
+.switch input:checked+i::after{transform:translateX(24px);background:var(--ink)}
+.switch input:focus-visible+i{outline:1px solid var(--gold);outline-offset:4px}
+
+/* gallery */
+.gallery{display:grid;grid-template-columns:1.3fr 1fr 1fr;grid-template-rows:300px 300px;gap:10px}
+.gallery figure{position:relative;overflow:hidden;margin:0}
+.gallery figure:first-child{grid-row:span 2}
+.gallery img{width:100%;height:100%;object-fit:cover;transition:transform 1.4s var(--ease),filter 1s}
+.gallery figure:hover img{transform:scale(1.06)}
+.gallery figcaption{position:absolute;left:0;right:0;bottom:0;padding:40px 22px 18px;background:linear-gradient(transparent,rgba(11,20,25,.85));font:italic 400 1.25rem var(--serif)}
+.gallery__head{display:flex;justify-content:space-between;align-items:end;gap:24px;margin-bottom:44px;flex-wrap:wrap}
+.gallery__head h2{margin-top:18px}
+
+/* chef */
+.chef{background:var(--sea)}
+.chef__grid{display:grid;grid-template-columns:1fr 1.1fr;gap:clamp(40px,7vw,100px);align-items:center}
+.chef__img{aspect-ratio:4/5;object-fit:cover;width:100%}
+.chef blockquote{font:400 clamp(1.45rem,2.5vw,2.1rem)/1.35 var(--serif);margin:26px 0 32px}
+.chef blockquote::before{content:"“";display:block;font-size:5rem;line-height:.6;color:var(--gold);margin-bottom:12px}
+.sig{font:italic 400 2rem var(--serif);color:var(--gold2)}
+.chef cite{display:block;font:normal .74rem var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--mist);margin-top:6px}
+
+/* reviews */
+.reviews__head{text-align:center;margin-bottom:56px}
+.reviews__head h2{margin:20px 0 14px}
+.rv-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.rv{border:1px solid var(--line);padding:36px 32px;display:flex;flex-direction:column;gap:18px;transition:border-color .4s,transform .6s var(--ease)}
+.rv:hover{border-color:var(--gold);transform:translateY(-6px)}
+.rv p{font:400 1.12rem/1.5 var(--serif);flex:1}
+.rv footer{font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;color:var(--mist)}
+.awards{display:flex;justify-content:center;flex-wrap:wrap;gap:16px 56px;margin-top:60px;color:var(--mist);font:italic 400 1.2rem var(--serif)}
+.awards span::before{content:"✦ ";color:var(--gold);font-style:normal;font-size:.8rem}
+
+/* reservation */
+.resv{background:var(--paper);color:var(--inkt)}
+.resv__grid{display:grid;grid-template-columns:.85fr 1.15fr;gap:clamp(40px,7vw,100px)}
+.resv .eyebrow{color:#9A7B3E}
+.resv h2{margin:20px 0 24px}
+.resv .lead{color:#5A6468}
+.resv__info{margin-top:40px;display:grid;gap:18px;font-size:.95rem}
+.resv__info b{display:block;font:500 .7rem var(--sans);letter-spacing:.2em;text-transform:uppercase;color:#9A7B3E;margin-bottom:2px}
+.form{background:#fff;padding:clamp(28px,4vw,48px);box-shadow:0 30px 80px -40px rgba(11,20,25,.35);position:relative}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.field{display:flex;flex-direction:column;gap:8px;margin-bottom:22px}
+.field>span,.legend{font:500 .68rem var(--sans);letter-spacing:.2em;text-transform:uppercase;color:#7A8286}
+.field input,.field select,.field textarea{border:0;border-bottom:1px solid #CFC5B3;padding:10px 0;background:transparent;color:var(--inkt);font-size:1rem;outline:none;border-radius:0;transition:border-color .3s}
+.field input:focus,.field select:focus,.field textarea:focus{border-color:#9A7B3E}
+.field textarea{resize:vertical;min-height:44px}
+.stepper{display:flex;align-items:center;border-bottom:1px solid #CFC5B3}
+.stepper button{width:40px;height:44px;background:none;border:0;font-size:1.3rem;cursor:pointer;color:#8A6B2E}
+.stepper output{flex:1;text-align:center;font:500 1.3rem var(--serif)}
+.slots{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 24px;min-height:42px}
+.slot{padding:9px 14px;border:1px solid #D8CFBF;background:none;cursor:pointer;font-size:.88rem;transition:all .25s}
+.slot:hover:not(:disabled){border-color:#9A7B3E}
+.slot[aria-pressed=true]{background:var(--inkt);border-color:var(--inkt);color:var(--paper)}
+.slot:disabled{opacity:.35;text-decoration:line-through;cursor:not-allowed}
+.slots .closed{font:italic 400 1.15rem var(--serif);color:#8A6B2E}
+.form .btn{width:100%;justify-content:center;background:var(--inkt);border-color:var(--inkt);color:var(--paper)}
+.form .btn:hover{background:transparent;color:var(--inkt)}
+.err{color:#A3412C;font-size:.85rem;min-height:1.4em;margin-bottom:8px}
+.confirm{position:absolute;inset:0;background:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:40px;opacity:0;visibility:hidden;transition:opacity .6s,visibility .6s}
+.confirm.show{opacity:1;visibility:visible}
+.confirm svg{width:64px;height:64px;color:#9A7B3E;margin-bottom:22px}
+.confirm h3{font-size:2.4rem;margin-bottom:12px}
+.confirm p{color:#5A6468;max-width:40ch}
+.confirm code{display:inline-block;margin:18px 0;padding:8px 16px;border:1px dashed #C9B48A;font:500 1.1rem var(--sans);letter-spacing:.2em;color:#8A6B2E}
+.confirm button{margin-top:10px;background:none;border:0;border-bottom:1px solid currentColor;cursor:pointer;color:#7A8286;font-size:.85rem}
+
+/* voucher */
+.voucher{position:relative;overflow:hidden}
+.voucher__img{position:absolute;inset:0;z-index:-1}
+.voucher__img img{width:100%;height:100%;object-fit:cover}
+.voucher__img::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(11,20,25,.92),rgba(11,20,25,.55))}
+.voucher__in{padding:clamp(80px,10vw,130px) 0;max-width:620px}
+.voucher h2{margin:20px 0 20px}
+.voucher .btn{margin-top:32px}
+
+/* contact */
+.contact__grid{display:grid;grid-template-columns:repeat(3,1fr);gap:48px;border-top:1px solid var(--line);padding-top:56px}
+.contact h3{font-size:1.9rem;margin:14px 0 16px}
+.contact p,.contact li{color:var(--mist);font-size:.98rem}
+.hours{list-style:none;padding:0}
+.hours li{display:flex;justify-content:space-between;padding:7px 0;border-bottom:1px solid var(--line)}
+.hours li.today{color:var(--gold2)}
+.hours li.today span:first-child::after{content:" · dnes";font-size:.8em}
+.status{display:inline-flex;align-items:center;gap:10px;margin-top:18px;font-size:.78rem;letter-spacing:.16em;text-transform:uppercase}
+.status i{width:8px;height:8px;border-radius:50%;background:var(--coral)}
+.status.open i{background:#7FB69A;box-shadow:0 0 0 0 rgba(127,182,154,.6);animation:pulse 2s infinite}
+@keyframes pulse{70%{box-shadow:0 0 0 10px rgba(127,182,154,0)}}
+
+/* footer */
+.footer{border-top:1px solid var(--line);padding:70px 0 120px;text-align:center}
+.footer .logo{justify-content:center;margin-bottom:22px}
+.footer .logo b{font-size:2.6rem}
+.footer p{font-size:.82rem;color:var(--mist)}
+.footer p+p{margin-top:10px}
+.credits{max-width:760px;margin:26px auto 0;font-size:.74rem!important;line-height:1.8;opacity:.8}
+.credits a{text-decoration-color:var(--line2)}
+
+/* mobile bar */
+.mbar{display:none}
+
+/* reveal */
+.rv-up{opacity:0;transform:translateY(34px);transition:opacity 1.1s var(--ease),transform 1.1s var(--ease)}
+.rv-up.in{opacity:1;transform:none}
+.clip{clip-path:inset(12% 0 12% 0);transition:clip-path 1.4s var(--ease)}
+.clip.in{clip-path:inset(0)}
+
+@media (max-width:1020px){
+  .nav__links,.nav .btn{display:none}
+  .burger{display:block}
+  .nav.open{background:var(--ink)}
+  .nav.open .nav__links{display:flex;position:fixed;inset:calc(var(--bh) + var(--nh)) 0 0;flex-direction:column;gap:0;padding:24px 16px;background:var(--ink)}
+  .nav.open .nav__links a{font:400 2.2rem var(--serif);letter-spacing:0;text-transform:none;color:var(--pearl);padding:12px 0;border-bottom:1px solid var(--line)}
+  .story__grid,.tasting__grid,.chef__grid,.resv__grid{grid-template-columns:1fr}
+  .story__media{margin-bottom:56px}
+  .rv-grid{grid-template-columns:1fr}
+  .contact__grid{grid-template-columns:1fr 1fr}
+}
+@media (max-width:720px){
+  :root{--bh:30px;--nh:64px}
+  body{font-size:16px}
+  .db-long{display:none}.db-short{display:inline}
+  .logo b{font-size:1.4rem}
+  .hero{min-height:92svh;padding-bottom:56px}
+  .hero::before{background:linear-gradient(0deg,var(--ink) 4%,rgba(11,20,25,.62) 50%,rgba(11,20,25,.15))}
+  .hero__in{grid-template-columns:1fr}
+  .rating{display:flex;align-items:center;gap:16px;padding:16px 18px;text-align:left;justify-self:start}
+  .rating strong{font-size:2.4rem;margin:0}
+  .scroll-cue{display:none}
+  .catch__label{padding-right:16px}
+  .catch__label small{display:none}
+  .ticker span{font-size:1.2rem;padding:0 20px}
+  .panel{grid-template-columns:1fr}
+  .tabs{gap:4px 20px;justify-content:flex-start;overflow-x:auto;flex-wrap:nowrap;margin-inline:-16px;padding-inline:16px}
+  .tabs{scrollbar-width:none}.tabs::-webkit-scrollbar{display:none}
+  .tab{white-space:nowrap}
+  .gallery{grid-template-columns:1fr 1fr;grid-template-rows:260px 180px 180px}
+  .gallery figure:first-child{grid-column:span 2;grid-row:auto}
+  .gallery figcaption{font-size:1.05rem;padding:30px 14px 12px}
+  .row{grid-template-columns:1fr}
+  .contact__grid{grid-template-columns:1fr}
+  .facts b{font-size:2.2rem}
+  .mbar{display:flex;position:fixed;inset:auto 0 0;z-index:70;background:rgba(11,20,25,.94);backdrop-filter:blur(12px);border-top:1px solid var(--line);transform:translateY(100%);transition:transform .5s var(--ease)}
+  .mbar.show{transform:none}
+  .mbar a{flex:1;display:flex;align-items:center;justify-content:center;gap:8px;padding:16px;font:500 .72rem var(--sans);letter-spacing:.2em;text-transform:uppercase;text-decoration:none}
+  .mbar a+a{background:var(--gold);color:var(--ink)}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+  .rv-up,.clip{opacity:1;transform:none;clip-path:none}
+}
+</style>
+</head>
+<body>
+<div class="demo-bar" role="note">
+  <span class="db-short"><b>Fiktivní restaurace.</b> Ukázka webu od studia Budlab.</span>
+  <span class="db-long"><b>Fiktivní restaurace.</b> Ostrea neexistuje: je to koncept webu od studia Budlab do portfolia. Menu, ceny, recenze i adresa jsou smyšlené.</span>
+  <a href="../../">Budlab →</a>
+</div>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-shell" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M16 5C9 5 4.5 10.5 4.5 17c0 4.6 3.4 9 11.5 10 8.1-1 11.5-5.4 11.5-10C27.5 10.5 23 5 16 5Z"/><path d="M16 27V9M16 27 9.5 10.5M16 27l6.5-16.5M16 27 6 15M16 27l10-12"/></symbol>
+    <symbol id="i-star" viewBox="0 0 20 20"><path fill="currentColor" d="m10 1.6 2.5 5.4 5.9.6-4.4 4 1.2 5.8L10 14.5l-5.2 2.9L6 11.6 1.6 7.6l5.9-.6Z"/></symbol>
+    <symbol id="i-phone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 3h4l2 5-2.5 1.5a11 11 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-2Z"/></symbol>
+  </defs>
+</svg>
+
+<header class="nav" id="nav">
+  <div class="wrap nav__in">
+    <a class="logo" href="#top" aria-label="Ostrea, úvod"><svg><use href="#i-shell"/></svg><b>Ostrea</b></a>
+    <nav class="nav__links" id="links" aria-label="Hlavní menu">
+      <a href="#pribeh">Příběh</a>
+      <a href="#menu">Menu</a>
+      <a href="#degustace">Degustace</a>
+      <a href="#recenze">Recenze</a>
+      <a href="#kontakt">Kontakt</a>
+    </nav>
+    <a class="btn" href="#rezervace">Rezervovat stůl</a>
+    <button class="burger" id="burger" aria-label="Otevřít menu" aria-expanded="false"><i></i><i></i></button>
+  </div>
+</header>
+
+<main id="top">
+<section class="hero">
+  <div class="hero__img">
+    <img src="https://images.unsplash.com/photo-1717251752068-30b71a38f605?auto=format&fit=crop&w=2000&q=75"
+         srcset="https://images.unsplash.com/photo-1717251752068-30b71a38f605?auto=format&fit=crop&w=900&q=72 900w, https://images.unsplash.com/photo-1717251752068-30b71a38f605?auto=format&fit=crop&w=1500&q=74 1500w, https://images.unsplash.com/photo-1717251752068-30b71a38f605?auto=format&fit=crop&w=2200&q=75 2200w"
+         sizes="100vw" alt="Čerstvá ústřice na černém kameni" fetchpriority="high">
+  </div>
+  <div class="wrap hero__in">
+    <div>
+      <p class="eyebrow">Restaurant de la mer · České Budějovice</p>
+      <h1><span><i>Moře</i></span><span><i><em>uprostřed</em></i></span><span><i>jižních Čech</i></span></h1>
+      <p class="lead">Ústřice z Bretaně, humr z Atlantiku a ryby, které ještě včera plavaly. Čtyřicet dva míst, jedna otevřená kuchyně a večer, na který se nezapomíná.</p>
+      <div class="hero__cta">
+        <a class="btn" href="#rezervace">Rezervovat stůl <span aria-hidden="true">→</span></a>
+        <a class="btn btn--ghost" href="#menu">Prohlédnout menu</a>
+      </div>
+    </div>
+    <aside class="rating" aria-label="Hodnocení hostů 4,9 z 5">
+      <span class="stars" aria-hidden="true"><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg></span>
+      <div><strong>4,9</strong><small>812 hodnocení hostů</small></div>
+    </aside>
+  </div>
+  <span class="scroll-cue" aria-hidden="true"></span>
+</section>
+
+<div class="catch">
+  <div class="wrap catch__in">
+    <p class="catch__label">Dnešní úlovek<small id="catchDay">čerstvě dnes ráno</small></p>
+    <div class="ticker" aria-live="off"><div class="ticker__track" id="ticker"></div></div>
+  </div>
+</div>
+
+<section class="story pad" id="pribeh">
+  <div class="wrap story__grid">
+    <div class="story__media">
+      <img class="a clip" src="https://images.unsplash.com/photo-1768051297578-1ea70392c307?auto=format&fit=crop&w=1000&q=72" alt="Jídelna s lustry v tlumeném světle" loading="lazy">
+      <img class="b clip" src="https://images.unsplash.com/photo-1769816042382-969141ce4b67?auto=format&fit=crop&w=700&q=72" alt="Talíř čerstvých ústřic" loading="lazy">
+    </div>
+    <div class="rv-up">
+      <p class="eyebrow">Náš příběh</p>
+      <h2>Kde se řeka <em>potkává</em> s mořem</h2>
+      <p class="lead">Ostrea vznikla z jednoduché myšlenky: i sto kilometrů od moře může být ryba tak čerstvá jako v přístavu.</p>
+      <p>Třikrát týdně nám rybáři z Bretaně, Jadranu a Norska posílají ranní úlovek přímo do Budějovic. Co nepřijde, nevaříme. Proto se naše menu mění s každou dodávkou a kuchař šéf ho ladí podle toho, co moře ten týden dalo.</p>
+      <div class="facts">
+        <div><b data-count="3">3×</b><span>týdně čerstvé dodávky</span></div>
+        <div><b data-count="42">42</b><span>míst v jídelně</span></div>
+        <div><b data-count="180">180</b><span>etiket na vinném lístku</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="menu pad" id="menu">
+  <div class="wrap">
+    <div class="menu__head rv-up">
+      <p class="eyebrow center">À la carte</p>
+      <h2>Menu</h2>
+      <p class="lead" style="margin-inline:auto">Ceny jsou uvedeny v Kč za porci. Na alergeny se prosím zeptejte obsluhy.</p>
+    </div>
+    <div class="tabs" role="tablist" aria-label="Kategorie menu" id="tabs"></div>
+    <div id="panels"></div>
+    <p class="menu__note">* Ceny ústřic se mohou měnit podle dodávky. Chléb z kvasu a máslo s mořskou solí podáváme ke každému stolu.</p>
+  </div>
+</section>
+
+<section class="tasting pad" id="degustace">
+  <div class="wrap tasting__grid">
+    <div class="rv-up">
+      <p class="eyebrow">Degustační menu</p>
+      <h2>Cesta <em>po pobřeží</em></h2>
+      <p class="lead">Sedm chodů od studeného Atlantiku po teplé Středomoří. Podáváme celému stolu, od středy do soboty.</p>
+      <img class="tasting__img clip" src="https://images.unsplash.com/photo-1758580815331-44e9214c3e6a?auto=format&fit=crop&w=1100&q=72" alt="Kuchař dokončuje opečené hřebenatky v lasturách" loading="lazy">
+    </div>
+    <div class="rv-up" id="tasting">
+      <ol class="courses">
+        <li class="course"><h3>Ústřice Gillardeau</h3><p>šalotková mignonette, citron, mořská řasa</p><span class="wine">Muscadet Sèvre et Maine, 2022</span></li>
+        <li class="course"><h3>Tatarák z tuňáka</h3><p>yuzu, avokádo, křupavá rýže</p><span class="wine">Grüner Veltliner, Wachau, 2023</span></li>
+        <li class="course"><h3>Hřebenatky na másle</h3><p>pyré z květáku, lískové oříšky, kaviár</p><span class="wine">Chablis Premier Cru, 2021</span></li>
+        <li class="course"><h3>Bisque z humra</h3><p>koňak, estragon, smetanová pěna</p><span class="wine">Ryzlink rýnský, Mikulov, 2022</span></li>
+        <li class="course"><h3>Mořský vlk v solné krustě</h3><p>fenykl, beurre blanc, kapary</p><span class="wine">Sancerre, Loire, 2022</span></li>
+        <li class="course"><h3>Humr Thermidor</h3><p>půlka humra, gratinovaná omáčka, bylinky</p><span class="wine">Meursault, Burgundsko, 2020</span></li>
+        <li class="course"><h3>Citron a moře</h3><p>citronová tartaletka, slaný karamel, sorbet</p><span class="wine">Champagne Brut Rosé</span></li>
+      </ol>
+      <div class="price-box">
+        <div><small>Cena za osobu</small><strong id="tPrice">2 890 Kč</strong></div>
+        <label class="switch"><input type="checkbox" id="pairing"><i></i><span>Párování vín <span style="color:var(--mist)">+1 490 Kč</span></span></label>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="pad">
+  <div class="wrap">
+    <div class="gallery__head rv-up">
+      <div><p class="eyebrow">Z naší kuchyně</p><h2>Talíř jako <em>krajina</em></h2></div>
+      <p class="lead" style="max-width:40ch">Každé jídlo skládáme pinzetou, ale chuť stavíme na tom nejjednodušším: sůl, citron, máslo a čerstvost.</p>
+    </div>
+    <div class="gallery">
+      <figure class="clip"><img src="https://images.unsplash.com/photo-1588791174744-7e9bf4378277?auto=format&fit=crop&w=1100&q=72" alt="Grilované langusty a krab na černém tácu" loading="lazy"><figcaption>Grilované langusty</figcaption></figure>
+      <figure class="clip"><img src="https://images.unsplash.com/photo-1621327017866-6fb07e6c96ea?auto=format&fit=crop&w=800&q=72" alt="Krevety v listovém těstě na bílém talíři" loading="lazy"><figcaption>Vol-au-vent s krevetami</figcaption></figure>
+      <figure class="clip"><img src="https://images.unsplash.com/photo-1786367242321-756c9de33cd2?auto=format&fit=crop&w=800&q=72" alt="Sklenka šampaňského na zlaté látce" loading="lazy"><figcaption>Champagne bar</figcaption></figure>
+      <figure class="clip"><img src="https://images.unsplash.com/photo-1552960226-639240203497?auto=format&fit=crop&w=800&q=72" alt="Večerní jídelna s rozsvícenými lampami" loading="lazy"><figcaption>Večer v Ostree</figcaption></figure>
+      <figure class="clip"><img src="https://images.unsplash.com/photo-1717251752068-30b71a38f605?auto=format&fit=crop&w=800&q=72" alt="Ústřice na černém kameni" loading="lazy"><figcaption>Raw bar</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section class="chef pad">
+  <div class="wrap chef__grid">
+    <img class="chef__img clip" src="https://images.unsplash.com/photo-1761095596755-99ba58997720?auto=format&fit=crop&w=1000&q=72" alt="Šéfkuchař ukazuje na hotový talíř s mořskými plody" loading="lazy">
+    <div class="rv-up">
+      <p class="eyebrow">Šéfkuchař</p>
+      <blockquote>Moře nepotřebuje, abychom ho vylepšovali. Potřebuje jen, abychom mu nestáli v cestě.</blockquote>
+      <p class="sig">Matyáš Rybář</p>
+      <cite>Šéfkuchař a spoluzakladatel · dříve Lyon a Kodaň</cite>
+    </div>
+  </div>
+</section>
+
+<section class="pad" id="recenze">
+  <div class="wrap">
+    <div class="reviews__head rv-up">
+      <p class="eyebrow center">Hosté o nás</p>
+      <h2>Pět hvězd, <em>každý večer</em></h2>
+      <span class="stars" aria-label="5 z 5"><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg></span>
+    </div>
+    <div class="rv-grid">
+      <article class="rv rv-up"><span class="stars" aria-label="5 z 5"><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg></span><p>„Nejlepší ústřice, jaké jsem jedla mimo Francii. Obsluha nám ke každému chodu vyprávěla, odkud ryba je.“</p><footer>Tereza K. · výročí svatby</footer></article>
+      <article class="rv rv-up"><span class="stars" aria-label="5 z 5"><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg></span><p>„Degustace s párováním vín byla zážitek. Humr Thermidor bych si dal ještě jednou hned na místě.“</p><footer>Martin H. · degustační menu</footer></article>
+      <article class="rv rv-up"><span class="stars" aria-label="5 z 5"><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg></span><p>„Elegantní, ale ne strojené. Rezervace online za minutu a stůl u okna přesně podle přání.“</p><footer>Lucie a Ondřej · večeře pro dva</footer></article>
+    </div>
+    <div class="awards rv-up"><span>Doporučeno průvodcem Gurmán 2026</span><span>Nejlepší rybí restaurace kraje</span><span>Vinný lístek roku</span></div>
+  </div>
+</section>
+
+<section class="resv pad" id="rezervace">
+  <div class="wrap resv__grid">
+    <div class="rv-up">
+      <p class="eyebrow">Rezervace</p>
+      <h2>Váš stůl <em>čeká</em></h2>
+      <p class="lead">Vyberte den, čas a počet hostů. Potvrzení vám pošleme e-mailem. Pro skupiny nad 8 osob nám prosím zavolejte.</p>
+      <div class="resv__info">
+        <div><b>Telefon</b>+420 387 000 000</div>
+        <div><b>Dress code</b>Smart casual</div>
+        <div><b>Storno</b>Bezplatně do 24 hodin předem</div>
+      </div>
+    </div>
+    <form class="form rv-up" id="form" novalidate>
+      <div class="row">
+        <label class="field"><span>Datum</span><input type="date" id="date" required></label>
+        <div class="field"><span>Počet hostů</span>
+          <div class="stepper"><button type="button" id="minus" aria-label="Méně hostů">−</button><output id="guests" aria-live="polite">2</output><button type="button" id="plus" aria-label="Více hostů">+</button></div>
+        </div>
+      </div>
+      <p class="legend" id="slotsLabel">Čas</p>
+      <div class="slots" id="slots" role="group" aria-labelledby="slotsLabel"></div>
+      <div class="row">
+        <label class="field"><span>Jméno</span><input id="name" autocomplete="name" required placeholder="Jana Nováková"></label>
+        <label class="field"><span>E-mail</span><input id="email" type="email" autocomplete="email" required placeholder="jana@email.cz"></label>
+      </div>
+      <div class="row">
+        <label class="field"><span>Příležitost</span>
+          <select id="occasion"><option>Večeře</option><option>Narozeniny</option><option>Výročí</option><option>Obchodní večeře</option><option>Degustační menu</option></select>
+        </label>
+        <label class="field"><span>Přání ke stolu</span>
+          <select id="table"><option>Bez preference</option><option>U okna</option><option>U otevřené kuchyně</option><option>Klidný kout</option></select>
+        </label>
+      </div>
+      <label class="field"><span>Poznámka (alergie, překvapení…)</span><textarea id="note" rows="1"></textarea></label>
+      <p class="err" id="err" role="alert"></p>
+      <button class="btn" type="submit">Potvrdit rezervaci <span aria-hidden="true">→</span></button>
+      <div class="confirm" id="confirm" aria-live="polite">
+        <svg viewBox="0 0 32 32"><use href="#i-shell"/></svg>
+        <h3>Těšíme se na vás</h3>
+        <p id="confirmText"></p>
+        <code id="code"></code>
+        <p style="font-size:.82rem">Toto je ukázka, žádná rezervace se neodeslala.</p>
+        <button type="button" id="again">Nová rezervace</button>
+      </div>
+    </form>
+  </div>
+</section>
+
+<section class="voucher">
+  <div class="voucher__img"><img src="https://images.unsplash.com/photo-1786367242321-756c9de33cd2?auto=format&fit=crop&w=1800&q=70" alt="" loading="lazy"></div>
+  <div class="wrap voucher__in rv-up">
+    <p class="eyebrow">Dárkový poukaz</p>
+    <h2>Darujte <em>večer u moře</em></h2>
+    <p class="lead">Poukaz na degustační menu nebo libovolnou částku. Doručíme v elegantní obálce nebo e-mailem do hodiny.</p>
+    <a class="btn btn--ghost" href="#kontakt">Objednat poukaz</a>
+  </div>
+</section>
+
+<section class="contact pad" id="kontakt">
+  <div class="wrap">
+    <div class="contact__grid">
+      <div class="rv-up">
+        <p class="eyebrow">Adresa</p>
+        <h3>Ostrea</h3>
+        <p>Hroznová 14<br>370 01 České Budějovice<br>2 minuty od náměstí Přemysla Otakara II.</p>
+        <p style="margin-top:14px"><a href="tel:+420387000000">+420 387 000 000</a><br>stul@ostrea.example</p>
+      </div>
+      <div class="rv-up">
+        <p class="eyebrow">Otevírací doba</p>
+        <h3>Kdy vaříme</h3>
+        <ul class="hours" id="hours"></ul>
+        <p class="status" id="status"><i></i><span></span></p>
+      </div>
+      <div class="rv-up">
+        <p class="eyebrow">Pro firmy</p>
+        <h3>Soukromý salonek</h3>
+        <p>Salonek pro 14 hostů s vlastním sommelierem. Ideální pro obchodní večeře, zásnuby a rodinné oslavy. Menu sestavíme na míru.</p>
+        <p style="margin-top:14px"><a href="#rezervace" style="color:var(--gold2)">Poptat salonek →</a></p>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="footer">
+  <div class="wrap">
+    <a class="logo" href="#top"><svg><use href="#i-shell"/></svg><b>Ostrea</b></a>
+    <p>© 2026 Ostrea · fiktivní restaurace · koncept webu: <a href="../../">Budlab</a>, České Budějovice</p>
+    <p class="credits">Fotografie z <a href="https://unsplash.com/?utm_source=budlab&amp;utm_medium=referral">Unsplash</a> (Unsplash License):
+      <a href="https://unsplash.com/@mitiliemitili?utm_source=budlab&amp;utm_medium=referral">Mitili Mitili</a>,
+      <a href="https://unsplash.com/@niharjreddy?utm_source=budlab&amp;utm_medium=referral">Nihar Reddy Jangam</a>,
+      <a href="https://unsplash.com/@katie_musial?utm_source=budlab&amp;utm_medium=referral">Katie Musial</a>,
+      <a href="https://unsplash.com/@kkrut?utm_source=budlab&amp;utm_medium=referral">Kate K</a>,
+      <a href="https://unsplash.com/@madeline_sd?utm_source=budlab&amp;utm_medium=referral">Madeline Liu</a>,
+      <a href="https://unsplash.com/@filipp_roman_photography?utm_source=budlab&amp;utm_medium=referral">Filipp Romanovski</a>,
+      <a href="https://unsplash.com/@natinati?utm_source=budlab&amp;utm_medium=referral">Nataliya Melnychuk</a>,
+      <a href="https://unsplash.com/@animavisual?utm_source=budlab&amp;utm_medium=referral">Anima Visual</a>,
+      <a href="https://unsplash.com/@tak_tag?utm_source=budlab&amp;utm_medium=referral">takahiro taguchi</a>.
+      Fotky nezobrazují skutečnou restauraci.</p>
+  </div>
+</footer>
+
+<div class="mbar" id="mbar">
+  <a href="tel:+420387000000"><svg width="16" height="16"><use href="#i-phone"/></svg>Zavolat</a>
+  <a href="#rezervace">Rezervovat</a>
+</div>
+
+<script>
+(() => {
+  const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const kc = n => n.toLocaleString('cs-CZ').replace(/\s/g, ' ') + ' Kč';
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* nav */
+  const nav = $('#nav'), burger = $('#burger');
+  const onScroll = () => {
+    nav.classList.toggle('solid', scrollY > 40);
+    $('#mbar').classList.toggle('show', scrollY > innerHeight * .7);
+  };
+  addEventListener('scroll', onScroll, { passive: true }); onScroll();
+  burger.addEventListener('click', () => {
+    const o = nav.classList.toggle('open');
+    burger.setAttribute('aria-expanded', o);
+    document.body.style.overflow = o ? 'hidden' : '';
+  });
+  $$('#links a').forEach(a => a.addEventListener('click', () => {
+    nav.classList.remove('open'); burger.setAttribute('aria-expanded', false); document.body.style.overflow = '';
+  }));
+
+  /* daily catch, changes by weekday */
+  const DAYS = ['neděle', 'pondělí', 'úterý', 'středa', 'čtvrtek', 'pátek', 'sobota'];
+  const CATCH = [
+    ['Ústřice Fine de Claire', 'Mořský ďas', 'Krab královský', 'Hřebenatky z Normandie', 'Tuňák žlutoploutvý'],
+    ['Ústřice Gillardeau', 'Mořský vlk', 'Langusty', 'Mušle Bouchot', 'Platýz z Bretaně'],
+    ['Ústřice Gillardeau', 'Dorada z Jadranu', 'Kalamáry', 'Hřebenatky', 'Krevety carabinero'],
+    ['Ústřice Speciale', 'Svatojakubské mušle', 'Treska z Norska', 'Humr z Atlantiku', 'Chobotnice'],
+    ['Ústřice Fine de Claire', 'Mořský vlk', 'Krab', 'Platýz', 'Tuňák žlutoploutvý'],
+    ['Ústřice Gillardeau', 'Humr z Atlantiku', 'Mořský ďas', 'Mušle Bouchot', 'Kaviár Oscietra'],
+    ['Ústřice Speciale', 'Langusty', 'Dorada', 'Hřebenatky', 'Krevety carabinero']
+  ];
+  const d = new Date().getDay();
+  $('#catchDay').textContent = DAYS[d] + ', čerstvě ráno';
+  const items = CATCH[d].map(t => `<span>${t}</span>`).join('');
+  $('#ticker').innerHTML = items + items + items + items;
+
+  /* menu */
+  const MENU = {
+    'Raw bar': [
+      ['Ústřice Gillardeau č. 3', 'šalotková mignonette, citron · kus', 145, 'signature'],
+      ['Ústřice Fine de Claire', 'tabasco z kvašené papriky · kus', 115],
+      ['Plateau royal pro dva', '12 ústřic, krevety, krab, mušle, humr na ledu', 3490, 'pro 2'],
+      ['Tatarák z tuňáka', 'yuzu, avokádo, sezam, křupavá rýže', 420],
+      ['Crudo z mořského vlka', 'olivový olej, citrusy, fenykl', 390],
+      ['Kaviár Oscietra 30 g', 'blinis, crème fraîche, pažitka', 1690]
+    ],
+    'Předkrmy': [
+      ['Bisque z humra', 'koňak, estragon, smetanová pěna', 340, 'signature'],
+      ['Hřebenatky na másle', 'pyré z květáku, lískové ořechy', 460],
+      ['Grilovaná chobotnice', 'brambory, uzená paprika, aioli', 420],
+      ['Mušle Bouchot', 'bílé víno, česnek, petržel, hranolky', 390],
+      ['Carpaccio z pražmy', 'grapefruit, kapary, rukola', 360],
+      ['Krevety carabinero', 'česnekové máslo, chilli, kvasový chléb', 520]
+    ],
+    'Hlavní chody': [
+      ['Humr Thermidor', 'celý atlantický humr, gratinovaná omáčka', 1890, 'signature'],
+      ['Mořský vlk v solné krustě', 'pro 2 · fenykl, beurre blanc', 1380, 'pro 2'],
+      ['Mořský ďas', 'beurre noisette, chřest, mušlová pěna', 690],
+      ['Treska z Norska', 'pórek, brambory, omáčka z šampaňského', 590],
+      ['Rizoto s mořskými plody', 'šafrán, krevety, mušle, kalamáry', 560],
+      ['Platýz à la meunière', 'hnědé máslo, kapary, citron', 740]
+    ],
+    'Dezerty': [
+      ['Citron a moře', 'citronová tartaletka, slaný karamel', 240, 'signature'],
+      ['Čokoláda Valrhona', 'fondant, mořská sůl, vanilková zmrzlina', 260],
+      ['Sýry z Burgundska', 'tři druhy, fíkové chutney, ořechy', 320],
+      ['Sorbet z šampaňského', 'jahody, máta', 180]
+    ],
+    'Šampaňské a víno': [
+      ['Champagne Brut, sklenka', 'Champagne, Francie · 0,125 l', 290],
+      ['Champagne Brut Rosé, láhev', 'Champagne, Francie · 0,75 l', 2490],
+      ['Muscadet Sèvre et Maine', 'Loire, Francie · 0,15 l', 160],
+      ['Chablis Premier Cru', 'Burgundsko, Francie · 0,15 l', 280],
+      ['Ryzlink rýnský', 'Mikulov, Morava · 0,15 l', 150],
+      ['Sancerre', 'Loire, Francie · 0,15 l', 240]
+    ]
+  };
+  const tabs = $('#tabs'), panels = $('#panels');
+  Object.entries(MENU).forEach(([cat, list], i) => {
+    const id = 'p' + i;
+    tabs.insertAdjacentHTML('beforeend', `<button class="tab" role="tab" id="t${i}" aria-controls="${id}" aria-selected="${!i}" tabindex="${i ? -1 : 0}">${cat}</button>`);
+    panels.insertAdjacentHTML('beforeend', `<div class="panel${i ? '' : ' show'}" role="tabpanel" id="${id}" aria-labelledby="t${i}" ${i ? 'hidden' : ''}>` +
+      list.map(([n, desc, p, tag], j) => `<div class="dish" style="animation-delay:${j * 60}ms"><div class="dish__top"><h3>${n}${tag ? `<span class="tag">${tag}</span>` : ''}</h3><i></i><span class="dish__price">${kc(p)}</span></div><p>${desc}</p></div>`).join('') + '</div>');
+  });
+  const tabEls = $$('.tab');
+  const select = t => {
+    tabEls.forEach(x => { const on = x === t; x.setAttribute('aria-selected', on); x.tabIndex = on ? 0 : -1; const p = $('#' + x.getAttribute('aria-controls')); p.hidden = !on; p.classList.toggle('show', on); });
+  };
+  tabEls.forEach((t, i) => {
+    t.addEventListener('click', () => select(t));
+    t.addEventListener('keydown', e => {
+      const k = { ArrowRight: 1, ArrowLeft: -1 }[e.key]; if (!k) return;
+      const n = tabEls[(i + k + tabEls.length) % tabEls.length]; select(n); n.focus();
+    });
+  });
+
+  /* tasting pairing */
+  const pairing = $('#pairing'), tPrice = $('#tPrice');
+  pairing.addEventListener('change', () => {
+    $('#tasting').classList.toggle('pairing-on', pairing.checked);
+    tPrice.textContent = kc(2890 + (pairing.checked ? 1490 : 0));
+  });
+
+  /* hours + status (Europe/Prague) */
+  const HOURS = { 1: null, 2: [17, 23], 3: [17, 23], 4: [17, 23], 5: [12, 24], 6: [12, 24], 0: [12, 21] };
+  const ORDER = [1, 2, 3, 4, 5, 6, 0];
+  const nowCZ = () => {
+    const f = new Intl.DateTimeFormat('en-GB', { timeZone: 'Europe/Prague', weekday: 'short', hour: 'numeric', minute: 'numeric', hourCycle: 'h23' }).formatToParts(new Date());
+    const g = t => f.find(p => p.type === t).value;
+    return { day: ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'].indexOf(g('weekday')), h: +g('hour') + +g('minute') / 60 };
+  };
+  const n = nowCZ();
+  const fmt = h => (h === 24 ? '00' : h) + ':00';
+  $('#hours').innerHTML = ORDER.map(dd => `<li class="${dd === n.day ? 'today' : ''}"><span>${DAYS[dd][0].toUpperCase() + DAYS[dd].slice(1)}</span><span>${HOURS[dd] ? fmt(HOURS[dd][0]) + ' – ' + fmt(HOURS[dd][1]) : 'zavřeno'}</span></li>`).join('');
+  const hrs = HOURS[n.day], open = hrs && n.h >= hrs[0] && n.h < hrs[1];
+  const st = $('#status'); st.classList.toggle('open', !!open);
+  st.querySelector('span').textContent = open ? `Právě otevřeno · do ${fmt(hrs[1])}` : 'Právě zavřeno · rezervujte online';
+
+  /* reservation */
+  const date = $('#date'), slots = $('#slots');
+  let guests = 2, slot = null;
+  const iso = dt => dt.getFullYear() + '-' + String(dt.getMonth() + 1).padStart(2, '0') + '-' + String(dt.getDate()).padStart(2, '0');
+  const today = new Date(), max = new Date(); max.setDate(max.getDate() + 60);
+  date.min = iso(today); date.max = iso(max);
+  const first = new Date(); first.setDate(first.getDate() + 1); if (first.getDay() === 1) first.setDate(first.getDate() + 1);
+  date.value = iso(first);
+  const seeded = (s) => { let h = 0; for (const c of s) h = (h * 31 + c.charCodeAt(0)) >>> 0; return () => (h = (h * 1103515245 + 12345) >>> 0) / 2 ** 32; };
+  const renderSlots = () => {
+    slot = null;
+    const dt = new Date(date.value + 'T12:00');
+    const hr = HOURS[dt.getDay()];
+    if (!date.value || isNaN(dt)) { slots.innerHTML = ''; return; }
+    if (!hr) { slots.innerHTML = '<span class="closed">V pondělí máme zavřeno. Vyberte prosím jiný den.</span>'; return; }
+    const rnd = seeded(date.value + guests);
+    const out = [];
+    for (let t = hr[0]; t <= Math.min(hr[1], 23) - 1.5; t += .5) {
+      const full = rnd() < (guests > 4 ? .45 : .25);
+      const lbl = Math.floor(t) + ':' + (t % 1 ? '30' : '00');
+      out.push(`<button type="button" class="slot" aria-pressed="false" ${full ? 'disabled aria-label="' + lbl + ' obsazeno"' : ''}>${lbl}</button>`);
+    }
+    slots.innerHTML = out.join('');
+  };
+  slots.addEventListener('click', e => {
+    const b = e.target.closest('.slot'); if (!b || b.disabled) return;
+    $$('.slot', slots).forEach(x => x.setAttribute('aria-pressed', x === b));
+    slot = b.textContent; $('#err').textContent = '';
+  });
+  date.addEventListener('change', renderSlots);
+  const setG = v => { guests = Math.max(1, Math.min(8, v)); $('#guests').textContent = guests; renderSlots(); };
+  $('#minus').addEventListener('click', () => setG(guests - 1));
+  $('#plus').addEventListener('click', () => setG(guests + 1));
+  renderSlots();
+
+  $('#form').addEventListener('submit', e => {
+    e.preventDefault();
+    const err = $('#err'), name = $('#name').value.trim(), email = $('#email').value.trim();
+    if (!slot) return err.textContent = 'Vyberte prosím čas.';
+    if (name.length < 2) return err.textContent = 'Vyplňte prosím jméno.';
+    if (!/^\S+@\S+\.\S+$/.test(email)) return err.textContent = 'Zkontrolujte prosím e-mail.';
+    err.textContent = '';
+    const dt = new Date(date.value + 'T12:00');
+    const dStr = dt.toLocaleDateString('cs-CZ', { weekday: 'long', day: 'numeric', month: 'long' });
+    const g = guests === 1 ? '1 hosta' : guests + ' hosty';
+    $('#confirmText').textContent = `${name.split(' ')[0]}, stůl pro ${guests < 5 ? g : guests + ' hostů'} je připraven na ${dStr} v ${slot}. Potvrzení jsme poslali na ${email}.`;
+    $('#code').textContent = 'OST-' + Math.random().toString(36).slice(2, 7).toUpperCase();
+    $('#confirm').classList.add('show');
+  });
+  $('#again').addEventListener('click', () => { $('#confirm').classList.remove('show'); $('#form').reset(); setG(2); date.value = iso(first); renderSlots(); });
+
+  /* reveal */
+  const els = $$('.rv-up, .clip');
+  if (reduce || !('IntersectionObserver' in window)) els.forEach(el => el.classList.add('in'));
+  else {
+    const io = new IntersectionObserver(es => es.forEach(en => { if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); } }), { threshold: .15, rootMargin: '0px 0px -40px 0px' });
+    els.forEach(el => io.observe(el));
+  }
+})();
+</script>
+</body>
+</html>
