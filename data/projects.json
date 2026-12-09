@@ -1,6 +1,51 @@
 {
   "projects": [
     {
+      "id": "u-vas",
+      "draft": false,
+      "concept": true,
+      "client": "Kafe bar U Vás",
+      "type": "landing",
+      "title": {
+        "cs": "Web pro kavárnu v podloubí",
+        "en": "Café website in the arcade"
+      },
+      "summary": {
+        "cs": "Koncept mobilního webu pro Kafe bar U Vás v Kněžské ulici: scrollem si nalijete latte s latte art, menu se záložkami, živá otevírací doba a rychlé tlačítko Zavolat / Navigovat.",
+        "en": "Mobile-first concept for Kafe bar U Vás on Kněžská street: pour a latte with latte art by scrolling, tabbed menu, live opening hours and quick Call / Navigate buttons."
+      },
+      "tasks": {
+        "cs": [
+          "Scroll animace nalévání mléka",
+          "Menu se záložkami",
+          "Živá otevírací doba",
+          "Mobilní lišta Zavolat / Navigovat"
+        ],
+        "en": [
+          "Scroll milk-pour animation",
+          "Tabbed menu",
+          "Live opening hours",
+          "Mobile Call / Navigate bar"
+        ]
+      },
+      "services": [
+        "design",
+        "landing",
+        "mobile",
+        "seo"
+      ],
+      "stack": [
+        "HTML",
+        "CSS",
+        "JavaScript"
+      ],
+      "image": "assets/images/u-vas.jpg",
+      "url": "demos/u-vas/",
+      "year": 2026,
+      "priceCZK": null,
+      "testimonial": null
+    },
+    {
       "id": "bystrokocko",
       "draft": false,
       "concept": true,
