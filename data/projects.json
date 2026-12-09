@@ -2,7 +2,7 @@
   "projects": [
     {
       "id": "penzion-zuzana",
-      "draft": false,
+      "draft": true,
       "concept": false,
       "clientProject": true,
       "pendingApproval": true,
