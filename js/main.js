@@ -174,27 +174,45 @@
       // spam: honeypot filled or sent faster than a human could type -> pretend success
       if (form.elements._honey.value || Date.now() - shownAt < 3000) { form.classList.add('sent'); setNote('Děkuji, zpráva odešla.', 'ok'); return; }
 
-      const data = {};
-      new FormData(form).forEach((v, k) => { if (k !== '_next') data[k] = v; });
-      if (/@/.test(reach.value)) data._replyto = reach.value;
+      // FormData body = "simple" CORS request (no preflight), which Safari handles reliably.
+      const data = new FormData(form);
+      data.delete('_next');
+      if (/@/.test(reach.value)) data.set('_replyto', reach.value);
       form.classList.add('sending'); btn.disabled = true; label.textContent = 'Odesílám…';
       setNote(noteDefault, '');
-      try {
-        const r = await fetch(`https://formsubmit.co/ajax/${TO}`, {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-          body: JSON.stringify(data)
-        });
-        const res = await r.json().catch(() => ({}));
-        if (!r.ok || String(res.success) !== 'true') throw new Error(res.message || r.status);
+      const done = msg => {
         form.reset();
         form.classList.add('sent');
         label.textContent = 'Odesláno';
-        setNote('Děkuji! Zpráva dorazila, ozvu se do 24 hodin. <b>— Kyryl</b>', 'ok');
-      } catch (err) {
+        setNote(msg, 'ok');
+      };
+      const fail = () => {
         label.textContent = 'Zkusit znovu';
         btn.disabled = false;
         setNote(`Zprávu se nepodařilo odeslat. Zkuste to znovu, nebo napište přímo na <a href="${mailto()}">${TO}</a>.`, 'error');
+      };
+      let r;
+      try {
+        r = await fetch(`https://formsubmit.co/ajax/${TO}`, {
+          method: 'POST',
+          headers: { Accept: 'application/json' },
+          body: data
+        });
+      } catch (err) {
+        // Request left the browser but the response could not be read (CORS/redirect quirks,
+        // seen on iPad Safari while the e-mail still arrived). Offline -> real failure.
+        if (navigator.onLine === false) fail();
+        else done(`Děkuji, zpráva je na cestě. Kdyby se do 24 hodin nic neozvalo, napište prosím na <a href="mailto:${TO}">${TO}</a>.`);
+        form.classList.remove('sending');
+        return;
+      }
+      try {
+        const res = await r.clone().json().catch(() => null);
+        // Only an explicit false from FormSubmit or a non-2xx status counts as an error.
+        if (!r.ok || (res && (res.success === false || res.success === 'false'))) throw new Error((res && res.message) || r.status);
+        done('Děkuji! Zpráva dorazila, ozvu se do 24 hodin. <b>— Kyryl</b>');
+      } catch (err) {
+        fail();
       } finally {
         form.classList.remove('sending');
       }
