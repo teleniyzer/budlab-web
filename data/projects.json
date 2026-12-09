@@ -1,6 +1,53 @@
 {
   "projects": [
     {
+      "id": "penzion-zuzana",
+      "draft": false,
+      "concept": false,
+      "clientProject": true,
+      "pendingApproval": true,
+      "client": "Penzion Zuzana",
+      "type": "multipage",
+      "title": {
+        "cs": "Nový web pro penzion u Třeboně",
+        "en": "New website for a guesthouse near Třeboň"
+      },
+      "summary": {
+        "cs": "Modernizace webu rodinného penzionu v Lužnici (CHKO Třeboňsko). Klidný, střídmý design, pokoje, vybavení, okolí, galerie a jednoduchá rezervace telefonem či e-mailem.",
+        "en": "Redesign of a family guesthouse website in Lužnice (Třeboň region). Calm, restrained design with rooms, amenities, surroundings, gallery and simple booking by phone or e-mail."
+      },
+      "tasks": {
+        "cs": [
+          "Mobilní web místo starého",
+          "Galerie s kategoriemi",
+          "Rezervace telefonem nebo e-mailem",
+          "Mapa a rychlé Zavolat"
+        ],
+        "en": [
+          "Mobile-first rebuild of the old site",
+          "Categorised gallery",
+          "Booking by phone or e-mail",
+          "Map and quick Call button"
+        ]
+      },
+      "services": [
+        "design",
+        "multipage",
+        "mobile",
+        "seo"
+      ],
+      "stack": [
+        "HTML",
+        "CSS",
+        "JavaScript"
+      ],
+      "image": "https://www.penzion-zuzana.cz/fotogalerie/001.jpg",
+      "url": "demos/penzion-zuzana/",
+      "year": 2026,
+      "priceCZK": null,
+      "testimonial": null
+    },
+    {
       "id": "u-vas",
       "draft": false,
       "concept": true,
