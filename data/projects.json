@@ -13,20 +13,20 @@
         "en": "New website for a guesthouse near Třeboň"
       },
       "summary": {
-        "cs": "Modernizace webu rodinného penzionu v Lužnici (CHKO Třeboňsko). Klidný, střídmý design, pokoje, vybavení, okolí, galerie a poptávka termínu s orientační cenou.",
-        "en": "Redesign of a family guesthouse website in Lužnice (Třeboň region). Calm, restrained design with rooms, amenities, surroundings, gallery and a booking request with price estimate."
+        "cs": "Modernizace webu rodinného penzionu v Lužnici (CHKO Třeboňsko). Klidný, střídmý design, pokoje, vybavení, okolí, galerie a jednoduchá rezervace telefonem či e-mailem.",
+        "en": "Redesign of a family guesthouse website in Lužnice (Třeboň region). Calm, restrained design with rooms, amenities, surroundings, gallery and simple booking by phone or e-mail."
       },
       "tasks": {
         "cs": [
           "Mobilní web místo starého",
           "Galerie s kategoriemi",
-          "Poptávka termínu s výpočtem ceny",
+          "Rezervace telefonem nebo e-mailem",
           "Mapa a rychlé Zavolat"
         ],
         "en": [
           "Mobile-first rebuild of the old site",
           "Categorised gallery",
-          "Booking request with price estimate",
+          "Booking by phone or e-mail",
           "Map and quick Call button"
         ]
       },

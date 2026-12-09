@@ -7,6 +7,7 @@
 <meta name="description" content="Rodinný penzion v Lužnici v CHKO Třeboňsko. Čtyři pokoje s vlastní koupelnou a kuchyňským koutem, zahrada s bazénem a grilem, infrasauna. Zvířata vítána.">
 <!-- Návrh pro klienta: noindex do schválení a přesunu na vlastní doménu -->
 <meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="logo/mark-a.svg" type="image/svg+xml">
 <meta name="theme-color" content="#f5f2ec">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -47,7 +48,7 @@ section+section{border-top:1px solid var(--line)}
 header{position:sticky;top:0;z-index:20;background:rgba(245,242,236,.92);backdrop-filter:saturate(1.4) blur(10px);-webkit-backdrop-filter:saturate(1.4) blur(10px);border-bottom:1px solid var(--line)}
 .nav{display:flex;align-items:center;justify-content:space-between;height:64px}
 .logo{font-family:var(--serif);font-size:1.3rem;color:var(--ink);text-decoration:none;display:flex;align-items:center;gap:10px}
-.logo svg{width:26px;height:26px;color:var(--pine)}
+.logo img{width:34px;height:34px}
 .logo small{display:block;font:500 .66rem var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-top:-2px}
 .menu{display:none}
 .menu a{color:var(--ink);text-decoration:none;font-size:.93rem;padding:8px 2px}
@@ -146,20 +147,14 @@ header{position:sticky;top:0;z-index:20;background:rgba(245,242,236,.92);backdro
 .price .note{font-size:.88rem;color:var(--muted);margin:16px 0 0}
 @media(min-width:900px){.price-grid{grid-template-columns:.9fr 1.1fr;align-items:start}}
 
-form{display:grid;gap:14px}
-.price-grid>*,.row>*,form>*{min-width:0}
-input,select{min-width:0}
-.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-label{display:block;font-size:.84rem;font-weight:500;margin-bottom:5px}
-input,select,textarea{width:100%;min-height:48px;padding:10px 14px;border:1px solid #d6d0c3;border-radius:10px;background:#fff;color:var(--ink);font:16px var(--sans)}
-textarea{min-height:96px;resize:vertical}
-input:focus,select:focus,textarea:focus{outline:2px solid var(--pine);outline-offset:1px;border-color:transparent}
-.estimate{background:var(--sand-soft);border-radius:10px;padding:14px 16px;font-size:.93rem;display:none}
-.estimate.show{display:block}
-.estimate b{font-family:var(--serif);font-size:1.2rem;font-weight:500}
-.form-msg{font-size:.9rem;margin:0}
-.form-msg.err{color:#9b3b2c}
-.form-msg.ok{color:var(--pine)}
+.steps{list-style:none;counter-reset:st;padding:0;margin:8px 0 22px}
+.steps li{counter-increment:st;position:relative;padding:12px 0 12px 46px;border-bottom:1px solid var(--line)}
+.steps li::before{content:counter(st);position:absolute;left:0;top:12px;width:32px;height:32px;border-radius:50%;background:var(--sand-soft);color:var(--pine);font:500 1rem var(--serif);display:grid;place-items:center}
+.steps b{display:block;font-weight:600}
+.steps span{color:var(--muted);font-size:.9rem}
+.book-actions{display:grid;gap:10px}
+@media(min-width:520px){.book-actions{grid-template-columns:1fr 1fr}}
+.price-grid>*{min-width:0}
 .small{font-size:.82rem;color:var(--muted)}
 
 /* contact */
@@ -195,7 +190,7 @@ footer .wrap{display:grid;gap:12px}
 <header>
   <div class="wrap nav">
     <a class="logo" href="#top" aria-label="Penzion Zuzana, na začátek">
-      <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 15 16 5l12 10"/><path d="M7 13v13h18V13"/><path d="M13 26v-7h6v7"/><path d="M2 29c3-1.6 6-1.6 9 0s6 1.6 9 0 6-1.6 9 0" opacity=".55"/></svg>
+      <img src="logo/mark-a.svg" alt="" width="34" height="34">
       <span>Penzion Zuzana<small>Lužnice · Třeboňsko</small></span>
     </a>
     <nav class="menu" aria-label="Hlavní navigace">
@@ -218,7 +213,7 @@ footer .wrap{display:grid;gap:12px}
     <a href="#galerie">Galerie</a>
     <a href="#cenik">Ceník</a>
     <a href="#kontakt">Kontakt</a>
-    <a class="btn" href="#rezervace">Poptat termín</a>
+    <a class="btn" href="#rezervace">Rezervovat</a>
   </nav>
 </header>
 
@@ -231,7 +226,7 @@ footer .wrap{display:grid;gap:12px}
       <h1>Klidné ubytování na okraji obce, kousek od Rožmberka</h1>
       <p class="lead">Rodinný penzion se čtyřmi pokoji, velkou oplocenou zahradou a bazénem. Ideální základna pro cyklovýlety, koupání v pískovnách a procházky po Třeboni.</p>
       <div class="actions">
-        <a class="btn" href="#rezervace">Poptat volný termín</a>
+        <a class="btn" href="#rezervace">Jak rezervovat</a>
         <a class="btn btn--ghost" href="tel:+420723770621">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>
           723 770 621
@@ -359,32 +354,21 @@ footer .wrap{display:grid;gap:12px}
       </div>
 
       <div class="price reveal" id="rezervace">
-        <h3>Poptávka termínu</h3>
-        <p class="small" style="margin-bottom:16px">Napište nám termín a obratem vám odpovíme, zda je volný. Rezervace je platná až po potvrzení.</p>
-        <form id="booking" novalidate>
-          <div class="row">
-            <div><label for="f-from">Příjezd</label><input type="date" id="f-from" name="prijezd" required></div>
-            <div><label for="f-to">Odjezd</label><input type="date" id="f-to" name="odjezd" required></div>
-          </div>
-          <div class="row">
-            <div><label for="f-ad">Dospělí</label><select id="f-ad" name="dospeli"><option>1</option><option selected>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option></select></div>
-            <div><label for="f-ch">Děti 2 až 7 let</label><select id="f-ch" name="deti"><option selected>0</option><option>1</option><option>2</option><option>3</option><option>4</option></select></div>
-          </div>
-          <div>
-            <label for="f-room">Pokoj</label>
-            <select id="f-room" name="pokoj"><option>Je mi to jedno</option><option>Dvoulůžkový</option><option>Čtyřlůžkový</option><option>Více pokojů</option></select>
-          </div>
-          <div class="estimate" id="estimate" aria-live="polite"></div>
-          <div class="row">
-            <div><label for="f-name">Jméno</label><input id="f-name" name="jmeno" autocomplete="name" required></div>
-            <div><label for="f-tel">Telefon</label><input id="f-tel" name="telefon" type="tel" autocomplete="tel" required></div>
-          </div>
-          <div><label for="f-mail">E-mail</label><input id="f-mail" name="email" type="email" autocomplete="email"></div>
-          <div><label for="f-msg">Poznámka <span class="small">(nepovinné)</span></label><textarea id="f-msg" name="poznamka" placeholder="Např. přijedeme se psem, potřebujeme postýlku…"></textarea></div>
-          <p class="form-msg" id="form-msg" role="status"></p>
-          <button class="btn" type="submit">Odeslat poptávku</button>
-          <p class="small">Odesláním se otevře váš e-mail s předvyplněnou zprávou. Raději voláte? <a href="tel:+420723770621">723 770 621</a>. Osobní údaje používáme jen k vyřízení rezervace.</p>
-        </form>
+        <h3>Jak rezervovat</h3>
+        <ol class="steps">
+          <li><b>Zavolejte nebo napište e-mail</b><span>Rádi poradíme i s výběrem pokoje.</span></li>
+          <li><b>Uveďte termín a počet osob</b><span>A také svůj telefon, ať se vám můžeme ozvat.</span></li>
+          <li><b>Obratem potvrdíme</b><span>Odpovíme vám, zda je termín volný. Rezervace platí po potvrzení.</span></li>
+        </ol>
+        <div class="book-actions">
+          <a class="btn" href="tel:+420723770621">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>
+            Zavolat 723 770 621</a>
+          <a class="btn btn--ghost" href="mailto:z.machova@centrum.cz?subject=Popt%C3%A1vka%20ubytov%C3%A1n%C3%AD&amp;body=Dobr%C3%BD%20den%2C%0A%0Am%C4%9Bl%2Fa%20bych%20z%C3%A1jem%20o%20ubytov%C3%A1n%C3%AD%20v%20term%C3%ADnu%3A%20%0APo%C4%8Det%20osob%3A%20%0ATelefon%3A%20%0A">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
+            Napsat e-mail</a>
+        </div>
+        <p class="small" style="margin:14px 0 0">z.machova@centrum.cz · Osobní údaje hostů jsou chráněny podle GDPR.</p>
       </div>
     </div>
   </div>
@@ -424,7 +408,7 @@ footer .wrap{display:grid;gap:12px}
 
 <div class="bar">
   <a class="btn btn--ghost" href="tel:+420723770621">Zavolat</a>
-  <a class="btn" href="#rezervace">Poptat termín</a>
+  <a class="btn" href="#rezervace">Rezervovat</a>
 </div>
 
 <div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Fotografie">
@@ -437,8 +421,6 @@ footer .wrap{display:grid;gap:12px}
 
 <script>
 (() => {
-  const EMAIL = 'z.machova@centrum.cz';
-  const PRICE = { adult: 510, child: 410 };
   // Fotky ze stávajícího webu klienta (po schválení se přesunou k webu)
   const IMG = 'https://www.penzion-zuzana.cz/fotogalerie/';
   const PHOTOS = {
@@ -512,52 +494,6 @@ footer .wrap{display:grid;gap:12px}
     if (Math.abs(dx) > 40) show(idx + (dx < 0 ? 1 : -1));
   });
 
-  // booking form
-  const f = $('#booking'), from = $('#f-from'), to = $('#f-to'), est = $('#estimate'), msg = $('#form-msg');
-  const iso = d => new Date(d.getTime() - d.getTimezoneOffset() * 6e4).toISOString().slice(0, 10);
-  const today = new Date(); from.min = iso(today);
-  const nights = () => {
-    if (!from.value || !to.value) return 0;
-    return Math.round((new Date(to.value) - new Date(from.value)) / 864e5);
-  };
-  const fmt = n => n.toLocaleString('cs-CZ');
-  const czNights = n => n === 1 ? 'noc' : n < 5 ? 'noci' : 'nocí';
-  const update = () => {
-    if (from.value) { const d = new Date(from.value); d.setDate(d.getDate() + 1); to.min = iso(d); }
-    const n = nights(), a = +$('#f-ad').value, c = +$('#f-ch').value;
-    if (n > 0) {
-      const total = n * (a * PRICE.adult + c * PRICE.child);
-      est.innerHTML = `${n} ${czNights(n)} · ${a} ${a === 1 ? 'dospělý' : 'dospělí'}${c ? ` + ${c} ${c === 1 ? 'dítě' : 'děti'}` : ''}<br>Orientační cena: <b>${fmt(total)} Kč</b>`;
-      est.classList.add('show');
-    } else est.classList.remove('show');
-  };
-  ['change', 'input'].forEach(ev => f.addEventListener(ev, update));
-
-  f.addEventListener('submit', e => {
-    e.preventDefault();
-    msg.className = 'form-msg';
-    const n = nights();
-    const name = $('#f-name').value.trim(), tel = $('#f-tel').value.trim();
-    let err = '';
-    if (!from.value || !to.value) err = 'Vyberte prosím datum příjezdu a odjezdu.';
-    else if (n < 1) err = 'Odjezd musí být alespoň den po příjezdu.';
-    else if (!name) err = 'Vyplňte prosím jméno.';
-    else if (tel.replace(/\D/g, '').length < 9) err = 'Vyplňte prosím telefon, ať vám můžeme zavolat.';
-    if (err) { msg.textContent = err; msg.classList.add('err'); return; }
-    const d = s => new Date(s).toLocaleDateString('cs-CZ');
-    const body = [
-      'Dobrý den,', '', 'prosím o rezervaci ubytování v termínu:',
-      `${d(from.value)} – ${d(to.value)} (${n} ${czNights(n)})`,
-      `Dospělí: ${$('#f-ad').value}, děti 2–7 let: ${$('#f-ch').value}`,
-      `Pokoj: ${$('#f-room').value}`,
-      $('#f-msg').value.trim() ? `Poznámka: ${$('#f-msg').value.trim()}` : '',
-      '', `${name}`, `Tel.: ${tel}`, $('#f-mail').value.trim() ? `E-mail: ${$('#f-mail').value.trim()}` : ''
-    ].filter((l, i, arr) => l !== '' || arr[i - 1] !== '').join('\n');
-    const subject = `Poptávka ubytování ${d(from.value)} – ${d(to.value)}`;
-    location.href = `mailto:${EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
-    msg.textContent = 'Otevírá se váš e-mail s připravenou zprávou. Stačí ji odeslat.';
-    msg.classList.add('ok');
-  });
 })();
 </script>
 </body>
