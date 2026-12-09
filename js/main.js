@@ -117,7 +117,7 @@
       return `<${tag} class="project reveal" style="--d:${i % 3}"${href}>
         <div class="project__img">${img}</div>
         <div class="project__body">
-          <span class="mono">${p.fictional ? 'Fiktivní koncept · ' : p.concept ? 'Koncept · ' : ''}${esc(typeLabel[p.type] || p.type)} · ${esc(p.year)}</span>
+          <span class="mono">${p.clientProject ? (p.pendingApproval ? 'Pro klienta · návrh · ' : 'Pro klienta · ') : p.fictional ? 'Fiktivní koncept · ' : p.concept ? 'Koncept · ' : ''}${esc(typeLabel[p.type] || p.type)} · ${esc(p.year)}</span>
           <h3>${esc(p.client)}</h3>
           <p>${esc(p.summary?.cs)}</p>
           ${p.tasks?.cs?.length ? `<ul class="project__tasks" aria-label="Co web umí">${p.tasks.cs.map(t => `<li>${esc(t)}</li>`).join('')}</ul>` : ''}
