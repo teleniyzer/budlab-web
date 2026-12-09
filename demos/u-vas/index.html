@@ -83,14 +83,14 @@ section{position:relative}
 
 /* pour */
 .pour{height:420vh;background:var(--esp);color:var(--milk)}
-.pour__sticky{position:sticky;top:0;height:100svh;display:grid;grid-template-rows:auto 1fr auto;padding:calc(var(--bh) + 70px) 0 calc(96px + var(--safe));overflow:hidden}
+.pour__sticky{position:sticky;top:0;height:100vh;height:100svh;display:flex;flex-direction:column;padding:calc(var(--bh) + 70px) 0 calc(92px + var(--safe));overflow:hidden}
 .pour__head{text-align:center}
 .pour__head h2{font-size:clamp(2rem,8.5vw,3.6rem)}
-.pour__stage{position:relative;display:grid;place-items:center;min-height:0}
-.pour__stage svg{width:auto;height:100%;max-height:62vh;max-width:96vw;overflow:visible}
-.pour__glow{position:absolute;width:70vmin;height:70vmin;border-radius:50%;background:radial-gradient(circle,rgba(201,139,78,.28),transparent 65%)}
-.pour__foot{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;width:min(560px,100% - 36px);margin-inline:auto}
-.steps{position:relative;flex:1;height:68px}
+.pour__stage{position:relative;flex:1 1 auto;min-height:0;margin:8px 0 12px}
+.pour__stage svg{position:absolute;inset:0;width:100%;height:100%;max-width:none;overflow:visible}
+.pour__glow{position:absolute;left:50%;top:55%;transform:translate(-50%,-50%);width:70vmin;height:70vmin;border-radius:50%;background:radial-gradient(circle,rgba(201,139,78,.28),transparent 65%)}
+.pour__foot{flex:none;position:relative;z-index:2;display:flex;align-items:flex-end;justify-content:space-between;gap:16px;width:min(560px,100% - 36px);margin-inline:auto}
+.steps{position:relative;flex:1;height:80px}
 .step{position:absolute;inset:0;opacity:0;transform:translateY(12px);transition:opacity .45s,transform .45s var(--ease)}
 .step.on{opacity:1;transform:none}
 .step b{display:block;font:italic 600 1.45rem/1.1 var(--head);color:#F3D7B4}
@@ -203,7 +203,6 @@ footer a{color:#F3D7B4}
   .visit__grid{display:grid;grid-template-columns:1fr 1fr;gap:50px}
   .map{aspect-ratio:auto;height:100%;min-height:420px;margin-top:0}
   .dock{left:auto;right:24px;bottom:24px;width:380px}
-  .pour__stage svg{max-height:64vh}
 }
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.reveal,.hero h1 span,.hero p,.hero__cta{opacity:1;transform:none}}
 </style>
