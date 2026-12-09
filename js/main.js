@@ -38,6 +38,22 @@
   addEventListener('resize', onScroll);
   onScroll();
 
+  // theme toggle (dark / light), remembered in localStorage
+  const metaTheme = $('meta[name="theme-color"]');
+  const syncTheme = () => {
+    const dark = root.dataset.theme === 'dark';
+    const label = dark ? 'Světlý režim' : 'Tmavý režim';
+    $$('.theme').forEach(b => { b.setAttribute('aria-label', label); b.title = label; });
+    if (metaTheme) metaTheme.content = dark ? '#0E1613' : '#16765A';
+  };
+  $$('.theme').forEach(b => b.addEventListener('click', () => {
+    const dark = root.dataset.theme !== 'dark';
+    if (dark) root.dataset.theme = 'dark'; else delete root.dataset.theme;
+    try { localStorage.setItem('budlab-theme', dark ? 'dark' : 'light'); } catch (_) {}
+    syncTheme();
+  }));
+  syncTheme();
+
   // mobile menu
   const burger = $('.burger');
   const setMenu = open => { nav.classList.toggle('open', open); burger.setAttribute('aria-expanded', open); };
