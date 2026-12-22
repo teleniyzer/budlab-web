@@ -48,31 +48,32 @@
       "testimonial": null
     },
     {
-      "id": "u-vas",
+      "id": "penkava",
       "draft": false,
       "concept": true,
-      "client": "Kafe bar U Vás",
+      "fictional": true,
+      "client": "Pěnkava",
       "type": "landing",
       "title": {
-        "cs": "Web pro kavárnu v podloubí",
-        "en": "Café website in the arcade"
+        "cs": "Web pro kavárnu s latte animací",
+        "en": "Café website with a latte animation"
       },
       "summary": {
-        "cs": "Koncept mobilního webu pro Kafe bar U Vás v Kněžské ulici: scrollem si nalijete latte s latte art, menu se záložkami, živá otevírací doba a rychlé tlačítko Zavolat / Navigovat.",
-        "en": "Mobile-first concept for Kafe bar U Vás on Kněžská street: pour a latte with latte art by scrolling, tabbed menu, live opening hours and quick Call / Navigate buttons."
+        "cs": "Fiktivní kavárna v Českých Budějovicích. Web hlavně pro mobil: scrollem si nalijete latte s latte art, menu se záložkami a živá otevírací doba.",
+        "en": "Fictional café in České Budějovice. Mobile-first site: pour a latte with latte art by scrolling, tabbed menu and live opening hours."
       },
       "tasks": {
         "cs": [
           "Scroll animace nalévání mléka",
           "Menu se záložkami",
           "Živá otevírací doba",
-          "Mobilní lišta Zavolat / Navigovat"
+          "Mobilní lišta Zavolat / Menu"
         ],
         "en": [
           "Scroll milk-pour animation",
           "Tabbed menu",
           "Live opening hours",
-          "Mobile Call / Navigate bar"
+          "Mobile Call / Menu bar"
         ]
       },
       "services": [
@@ -86,8 +87,8 @@
         "CSS",
         "JavaScript"
       ],
-      "image": "assets/images/u-vas.jpg",
-      "url": "demos/u-vas/",
+      "image": "assets/images/penkava.jpg",
+      "url": "demos/penkava/",
       "year": 2026,
       "priceCZK": null,
       "testimonial": null
